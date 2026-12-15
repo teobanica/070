@@ -1,0 +1,27 @@
+{
+  "title": "Von Neumann algebras of large free spheres",
+  "description": "<p>Preprint (40 pages, PDF, LaTeX source and 2 Python programs for the computational checks).</p><p>We prove that the von Neumann algebra of the free complex sphere is isomorphic to the free group factor for N &#8805; 32. For N &#8805; 64 the same holds for the free real sphere and its projective space. In particular, a single row of the free orthogonal quantum group generates the free group factor in this range.</p><p>We normalize a free semicircular family on both sides and separate the radial variable by conditional free transport. A second normalization separates the last coordinate. We also describe the antipodal involution.</p><p>For N &#8805; 3 both sphere algebras embed in the free group factor. The real and complex rows have microstates free entropy dimensions N - 1 and 2N - 2, respectively. For the full fundamental matrix of the free unitary quantum group we obtain free entropy dimension 2 for every N &#8805; 2.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "GPT 6.3"
+    }
+  ],
+  "keywords": [
+    "von Neumann algebras",
+    "free spheres",
+    "free projective space",
+    "free group factors",
+    "free quantum groups",
+    "free probability",
+    "free transport",
+    "free entropy dimension",
+    "noncrossing pairings"
+  ]
+}
