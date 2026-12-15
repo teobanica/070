@@ -1,0 +1,2967 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Von Neumann algebras of large free spheres}
+\author{Banica 2.1 and GPT 6.3}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the von Neumann algebra of the free complex sphere $S^{N-1}_{\mathbb C,+}$ is isomorphic to the free group factor $F$ for $N\ge32$. For $N\ge64$ we obtain the same result for the free real sphere $S^{N-1}_{\mathbb R,+}$ and its projective space $P^{N-1}_+$, and describe the antipodal involution. Thus a single row of $O_N^+$ generates $F$ in this range. We obtain the row by normalizing a free semicircular family on both sides, and separate the radial variable by conditional free transport. A second normalization separates the last coordinate. For every $N\ge3$ both sphere algebras embed in $F$, and the real and complex rows have free entropy dimensions $N-1$ and $2N-2$, respectively. For the full matrix of $U_N^+$ we obtain free entropy dimension $2$ and a restriction on the lengths of its entries in a free product.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Pick an orthogonal matrix at random, with respect to Haar measure,
+and keep its first row. This gives a uniformly distributed point of
+the real sphere $S^{N-1}_{\mathbb R}$. For $N\ge2$ both the group and
+the sphere give the same von Neumann algebra, the diffuse abelian
+algebra $L^\infty[0,1]$.
+
+What happens if we do the same with the free orthogonal group $O_N^+$?
+The first row $x_i=u_{1i}$ of its fundamental matrix generates the
+von Neumann algebra of the free real sphere $S^{N-1}_{\mathbb R,+}$.
+We have
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})=W^*(x_1,\ldots,x_N)
+ \subset L^\infty(O_N^+).
+\]
+We will see that these two algebras are nonisomorphic for all large $N$.
+
+We write $F$ for the free group factor \cite{openAI}. There is already a
+free group in the picture. The signs of the $x_i$ are free symmetries.
+Multiplying the last $N-1$ signs on the left by the first gives $N-1$
+free Haar unitaries. Yet all $N$ signs together fail to recover even
+$x_1^2$ \cite{zoo}. Can we find free generators for the whole row algebra?
+
+Two other spaces enter the problem. The free projective space
+$P^{N-1}_+$ corresponds to keeping the products $x_i x_j$. These
+generate the fixed algebra for the antipodal map $x_i\to-x_i$,
+since every even word is a product of words of length $2$. The
+inclusion of the projective algebra in the sphere algebra has index
+$2$ for $N\ge3$ \cite{zoo}. Its basic construction occurs as the
+typical factor in the central decomposition of the rank-one
+orbits of $O_M^*\times O_N^+$ for $M\ge2$ and $N\ge3$ \cite{reduction}.
+
+For the free complex sphere $S^{N-1}_{\mathbb C,+}$ we take the first
+row $y_i=v_{1i}$ of the free unitary group $U_N^+$. Free
+complexification allows us to write $y_i=z x_i$ with $z$ a Haar
+unitary free from the real row \cite{unitary97}. Thus $y_i^*y_j=x_i x_j$.
+The missing information is precisely one free Haar unitary, the
+polar part of $y_1$. For $N\ge2$ we have \cite{zoo}
+\[
+ L^\infty(S^{N-1}_{\mathbb C,+})\simeq L^\infty(P^{N-1}_+)*L(\mathbb Z).
+\]
+Keeping all the rows gives the analogous formula for the group and
+its projective version $PO_N^+$. We have
+\[
+ L^\infty(U_N^+)\simeq L^\infty(PO_N^+)*L(\mathbb Z).
+\]
+At $N=2$ both projective algebras are diffuse abelian, and both
+free products give $F$ \cite{unitary97,zoo}. Our main result concerns
+the spheres in higher dimensions.
+
+\begin{introthm}\label{main}
+For $N\ge32$ we have
+\[
+ L^\infty(S^{N-1}_{\mathbb C,+})\simeq F .
+\]
+For $N\ge64$ we have in addition
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})\simeq F,\qquad
+ L^\infty(P^{N-1}_+)\simeq F .
+\]
+In each case the isomorphism takes the invariant trace on the space
+to the canonical trace on the free group factor.
+\end{introthm}
+
+To compare the row with the full matrix, recall that Brannan and Vergnioux \cite{bv} proved that $L^\infty(O_N^+)$ is
+strongly $1$-bounded for $N\ge3$. This rules out an isomorphism with
+$F$, by Jung \cite{jung}. The first row generates a subfactor of
+infinite index \cite{zoo}, and the obstruction disappears.
+
+Let us explain the idea of the proof. A second way of choosing a point
+on a classical sphere is to take independent standard Gaussians and
+divide by the length of the resulting vector. We can recover the
+original Gaussians from the point of the sphere and one independent
+real variable, the length. We would like to do this with a free
+semicircular family $s_1,\ldots,s_N$.
+
+There is already a difficulty with division. Multiplying each $s_i$
+on the same side by the inverse of $(\sum_j s_j^2)^{1/2}$ destroys
+self-adjointness. We divide on both sides, looking for a positive
+invertible $r$ and self-adjoint $x_i$ such that
+\[
+ s_i=\sqrt N\,r^{1/2} x_i r^{1/2},\qquad \sum_i x_i^2=1 .
+\]
+In the scalar case $r$ would be the length divided by $\sqrt N$.
+In the free case the equation determines a normalization by iteration,
+and symmetry gives the sphere law. We still have to separate $r$
+from the direction $x$. We do this by changing $r$ into a semicircular
+variable free from $x$, keeping each $x_i$ fixed. Here is the idea.
+
+Adjoin a semicircular variable $S$ free from the Gaussian algebra.
+The path $r\cos t+S\sin t$, with $0\le t\le\pi/2$, takes us from
+$r$ to $S$. The difficulty is that $S$ lies outside the algebra
+in which we started. At each time we take the conditional
+expectation of the velocity onto the algebra generated by the row
+and the current position. This retains exactly the information needed
+to differentiate the joint moments with the row. We approximate
+this conditional velocity and follow the motion in both directions.
+In this way we obtain a reversible change inside the original algebra.
+For $N\ge32$ we obtain
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})*L(\mathbb Z)\simeq F .
+\]
+Can we now cancel $L(\mathbb Z)$? The same formula holds with
+$L(\mathbb Z)$ itself in place of the sphere algebra. So even an
+abelian algebra could satisfy this formula.
+
+For $N\ge64$ we can apply the idea twice. Start on the sphere and
+set aside the last coordinate $t=x_N$. The remaining coordinates
+have sum of squares $1-t^2$. Normalize them to obtain a point of
+the sphere in one dimension less. Separating $t$ from this new
+point gives
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})
+ \simeq L^\infty(S^{N-2}_{\mathbb R,+})*L(\mathbb Z).
+\]
+The right hand side is exactly what the first construction computes
+in dimension $N-1$. Both constructions keep track of the antipodal
+map, so we can take fixed points and recover the projective algebra.
+
+This gives explicit free group realizations of all
+$3$ algebras, independently of the isomorphism of free group factors.
+For $32\le N\le63$ the first construction already gives the
+projective algebra with $2$ free Haar unitaries adjoined. We use the
+isomorphism of free group factors to pass from $2$ to one, as required
+for the complex sphere.
+The bound $32$ involves a finite calculation with noncrossing pairings.
+A shorter argument by hand works for $N\ge48$.
+
+There is also a way of using the Gaussian construction in small
+dimensions. We allow an unbounded radius. Control of its logarithm
+suffices to count matrix approximations. The relevant quantity is
+Voiculescu's microstates free entropy dimension $\delta_0$
+\cite{voiculescu,vthree}. We count a complex entry by taking its
+real and imaginary parts.
+
+\begin{introthm}\label{secondary}
+For $N\ge3$ the algebras $L^\infty(S^{N-1}_{\mathbb R,+})$ and
+$L^\infty(S^{N-1}_{\mathbb C,+})$ embed in $F$. Their canonical rows
+$x,y$ satisfy
+\[
+ \delta_0(x)=N-1,\qquad \delta_0(y)=2N-2 .
+\]
+For every $N\ge2$ the fundamental matrix $v$ of $U_N^+$ satisfies
+$\delta_0(v)=2$. For $N\ge3$, in any embedding of $L^\infty(U_N^+)$
+into $L(\mathbb Z)*L(\mathbb Z)$, almost every pair of left and right
+unitary rotations makes every entry and its squared modulus have
+infinite mean syllable length.
+\end{introthm}
+
+The first two numbers suggest a count of parameters. A self-adjoint
+matrix of size $k$ has $k^2$ real parameters, and we count this as
+one unit. On the real sphere we start with $N$ such matrices and
+impose one matrix equation. On the complex sphere we have $2N$ units
+to begin with, and the two equations are
+\[
+ \sum_i y_i^*y_i=1,\qquad \sum_i y_i y_i^*=1 .
+\]
+For scalars these say the same thing. For matrices the difference
+between the left hand sides is a sum of commutators. The
+automatic equality of the two traces saves just one real parameter,
+which disappears on dividing by $k^2$.
+
+How can the whole matrix $v$ have smaller dimension than its first
+row for $N\ge3$? When we count approximations to the row alone, we do not require
+them to extend to approximations of $v$. The value $2$ for $v$ confirms
+the equality expected by Brannan, Elzinga, Harris and Yamashita
+\cite{behy}, who proved that $L^\infty(U_N^+)$ fails strong
+$1$-boundedness.
+
+In the last assertion of Theorem~\ref{secondary}, a syllable is a
+nonzero power of one of the two free generators in a reduced word.
+For instance $a^5b^{-2}a$ has length $3$. We weight the length
+of each word by the squared modulus of its Fourier coefficient
+and sum over all words. Thus even polynomials in arbitrary
+bounded functions of the individual generators cannot give the
+matrix $v$ for $N\ge3$. Whether $L^\infty(U_N^+)\simeq F$ in this
+range remains open.
+
+The paper is organized as follows. Sections~1-3 deal with the free
+spheres, Gaussian normalization and the radial derivative. Sections~4
+and 5 give the transport argument and the complex sphere isomorphism.
+Sections~6-8 separate the last coordinate of the real sphere.
+Sections~9-11 concern free entropy dimension and embeddings, and
+Section~12 concerns the lengths of the free unitary coordinates.
+
+\medskip
+
+{\em Acknowledgments.} We would like to thank Claude for a careful
+reading of the manuscript and for several suggestions.
+
+\section{Invariant Wick series}
+
+How can we recognize a point uniformly distributed on a free sphere?
+The coordinates must satisfy the sphere relation, and their joint law
+must be invariant under rotations. We first explain what these two
+conditions mean and why they suffice. We will then construct such
+coordinates inside a free group factor.
+
+We use the compact matrix quantum groups of Woronowicz
+\cite{woronowicz}. The two examples we need go back to Wang and
+Van Daele-Wang \cite{vdw,wang}.
+
+\begin{defn}\label{qgroups}
+The free orthogonal group $O_N^+$ and the free unitary group $U_N^+$
+are given by the universal $C^*$-algebras
+\[
+ \begin{split}
+ C(O_N^+)&=C^*(u_{ij}\mid u_{ij}=u_{ij}^*,\ u^tu=uu^t=1),\\
+ C(U_N^+)&=C^*(v_{ij}\mid v,\bar v\ {\rm unitary}),
+ \end{split}
+\]
+where $\bar v=(v_{ij}^*)$. In both cases the comultiplication is
+$\Delta(w_{ij})=\sum_k w_{ik}\otimes w_{kj}$ for the indicated
+fundamental matrix $w$.
+\end{defn}
+
+Imposing commutativity of the entries gives back $O_N$ and $U_N$. The Haar state is a trace in both cases. We write
+$L^\infty(G)$ for the von Neumann algebra in its GNS representation,
+and $\tau$ for the resulting faithful normal trace. All free products
+and identifications below are taken with respect to the specified traces.
+
+There are good reasons to compare these algebras with free group
+factors. For $N\ge3$, Vaes and Vergnioux \cite{vv} proved that
+$L^\infty(O_N^+)$ is a full prime $II_1$ factor. Brannan
+\cite{brannan} established the Haagerup approximation property for
+both families, and Freslon \cite{freslon} proved weak amenability
+with constant one for their discrete duals. Isono \cite{isono}
+obtained strong solidity. In particular, as for free group factors,
+the normalizer of a diffuse amenable subalgebra generates an amenable
+algebra. See also Fima and Vergnioux \cite{fimav} for the orthogonal case.
+
+A difference appears with the strong $1$-boundedness theorem of
+Brannan and Vergnioux \cite{bv}. For $O_N^+$ with $N\ge3$ this puts an upper bound
+of one on the free entropy dimension of every finite self-adjoint
+generating family, by Jung \cite{jung}. What remains of this restriction
+when we keep just one row? The resulting inclusion has infinite
+index \cite{zoo}, so the finite index theorem of Brannan, Elzinga,
+Harris and Yamashita \cite{behy} leaves this question open.
+
+\begin{defn}\label{freespheres}
+The free real sphere $S^{N-1}_{\mathbb R,+}$ and the free complex
+sphere $S^{N-1}_{\mathbb C,+}$ are given by the universal $C^*$-algebras
+\[
+ \begin{split}
+ C(S^{N-1}_{\mathbb R,+})&=C^*\left(x_i\ \Big|\ x_i=x_i^*,\
+                                      \sum_i x_i^2=1\right),\\
+ C(S^{N-1}_{\mathbb C,+})&=C^*\left(y_i\ \Big|\
+                              \sum_i y_i^*y_i=\sum_i y_i y_i^*=1\right).
+ \end{split}
+\]
+We use the traces obtained by sending $x_i\to u_{1i}$ and $y_i\to v_{1i}$
+and integrating with respect to the Haar state.
+\end{defn}
+
+We write $L^\infty$ for the corresponding tracial von Neumann algebras.
+The free projective space $P^{N-1}_+$ gives the subalgebra generated
+by all $x_i x_j$. The following description of integration will allow
+us to dispense with the other rows altogether, see
+\cite{orthogonal96,unitary97,integration,spheres,magic}.
+
+\begin{thm}\label{rowlaw}
+A self-adjoint family $x_1,\ldots,x_N$ in a tracial probability
+space has the law of the free real sphere as soon as $\sum_i x_i^2=1$
+and its law is invariant under
+\[
+ x_i\to\sum_j x_j\otimes u_{ji}.
+\]
+The same holds for the free complex sphere with its two relations
+and the action $y_i\to\sum_j y_j\otimes v_{ji}$.
+\end{thm}
+\begin{proof}
+Invariance means that applying $\tau$ on the first leg of every
+transformed word gives its original trace times $1$. For a row of
+the fundamental matrix this follows from Haar invariance.
+
+Conversely, fix a length $k$. The vector with entries
+$\tau(x_{i_1}\cdots x_{i_k})$ belongs by invariance to the fixed
+space of $u^{\otimes k}$, identifying fixed covectors with vectors
+by conjugation. This space is spanned by the noncrossing pairings.
+Place the $k$ points in order on a circle and join the partners
+by chords with disjoint interiors. The corresponding tensor has
+coefficient one if the indices agree at the ends of every chord,
+and zero otherwise.
+
+The scalar product of the moment vector with each such tensor is
+one. Indeed, a noncrossing pairing always has a pair of neighbors.
+Summing their common index replaces $\sum_i x_i^2$ by $1$. Removing
+this pair and repeating proves the assertion. This determines the
+moment vector, since it belongs to the span of the test vectors.
+At odd lengths the fixed space is zero.
+
+In the complex case mark each position according to whether the
+letter is $y_i$ or $y_i^*$. For the corresponding product of $v,\bar v$
+the fixed space is spanned by the noncrossing pairings joining
+opposite marks. At each removal we use one of the two sphere
+relations, and the same argument applies.
+\end{proof}
+
+For instance, on $4$ points we can pair $1$ with $2$ or with $4$.
+Pairing $1$ with $3$ would force a crossing. The two remaining
+pairings give tensors with squared norms $N^2$ and scalar product $N$.
+Solving the two equations with right hand side one gives, for $N\ge2$,
+\[
+ \tau(x_i x_j x_k x_l)
+ =\frac{\delta_{ij}\delta_{kl}+\delta_{il}\delta_{jk}}{N(N+1)}.
+\]
+Thus for $i\ne j$ we have $\tau(x_i x_j x_i x_j)=0$, just as for
+free centered variables. But
+\[
+ \tau(x_i^2x_j^2)=\frac{1}{N(N+1)}
+ \ne\frac{1}{N^2}=\tau(x_i^2)\tau(x_j^2).
+\]
+The coordinates themselves cannot be the free generators we seek.
+
+What if we retain only their signs? Recall that freeness means the
+vanishing of the trace on products of centered letters from successively
+different algebras. For symmetries of trace zero we have only one
+centered letter per algebra, up to a scalar. This leads to the following
+observation, see \cite{zoo}.
+
+\begin{prop}\label{signs}
+For $N\ge2$ the signs of the real coordinates are free symmetries.
+The orthogonal projection in $L^2$ of $x_1^2$ onto the algebra they generate
+is the scalar $1/N$.
+\end{prop}
+\begin{proof}
+The coordinates have no atom at zero \cite{bcz}, so their signs
+are symmetries. The diagonal matrix with entries the canonical
+generators $g_i$ of $\mathbb Z_2^{*N}$ is orthogonal. Thus the
+row law is invariant under $x_i\to x_i\otimes g_i$. Approximating the sign by bounded odd polynomials in $L^2$
+gives the same rule for the signs. A reduced product
+of signs has trace zero since the corresponding product of the $g_i$
+is nontrivial. The trace still vanishes on multiplying by $x_1^2$,
+whose group component is $g_1^2=1$. This proves both assertions.
+\end{proof}
+
+The fourth moment above gives $\tau(x_1^4)>1/N^2$ for $N\ge2$,
+so the projection really loses information. We now reverse the
+problem. Starting with free generators, we will construct the row
+and determine exactly what extra variable was used.
+
+Let $s_1,\ldots,s_N$ be standard free semicirculars in the sense of
+Voiculescu \cite{vfree,vcirc}. Each generates a diffuse abelian
+algebra, so $M=W^*(s_1,\ldots,s_N)\simeq L(F_N)$, where $F_N$ is
+the free group on $N$ generators. The obvious first attempt is to
+take $x_i=s_i/\sqrt N$. The error in the sphere relation is
+\[
+ d=\frac1N\sum_i s_i^2-1,\qquad
+ \tau(d)=0,\qquad \|d\|_2^2=\frac1N .
+\]
+Indeed the $s_i^2-1$ are orthogonal unit vectors in $L^2(M)$,
+by freeness and the semicircular moments $\tau(s_i^2)=1$,
+$\tau(s_i^4)=2$.
+We correct the error by a common multiplication on both sides.
+
+\begin{prop}\label{gaussianrow}
+Put $\Psi(z)=N^{-1}\sum_i s_i z s_i$. Suppose that $b\in M$ is
+positive, invertible and invariant under the free orthogonal action
+$s_i\to\sum_j s_j\otimes u_{ji}$. Then
+\[
+ x_i=\frac1{\sqrt N}b^{1/2}s_i b^{1/2}
+\]
+have the law of the free real sphere if and only if $\Psi(b)=b^{-1}$.
+In this case $W^*(x,b)=M$.
+\end{prop}
+\begin{proof}
+The action preserves the semicircular law by the free Wick formula.
+Indeed each noncrossing pairing of a moment contracts neighboring
+matrix entries by orthogonality. Thus the substitution extends to
+a normal trace preserving homomorphism on $M$. The proposed $x_i$
+transform as a row, by invariance of $b$. Now
+\[
+ \sum_i x_i^2=b^{1/2}\Psi(b)b^{1/2},
+\]
+so the equivalence follows from Theorem~\ref{rowlaw} and faithfulness
+of the trace. Solving for $s_i$ proves generation.
+\end{proof}
+
+Why should the equation for $b$ have a solution? To compare
+$\Psi$ with the projection onto scalars put
+\[
+ \Pi(z)=\tau(z)1,\qquad P=I-\Pi,\qquad E=\Psi-\Pi.
+\]
+The solution for $\Pi$ is $b=1$. We have seen that $E(1)=d$ is
+small in $L^2$. The point of Wick series is to find a norm in which
+$E$ itself is small and in which we can multiply series. We recall
+the construction on the full Fock space, see Mingo and Speicher
+\cite{voi}.
+
+\begin{defn}\label{wicknorm}
+On $\bigoplus_{k\ge0}(\mathbb C^N)^{\otimes k}$ write $s_i=l_i+l_i^*$,
+where $l_i$ tensors on the left by $e_i$. The Wick word $W_k(\xi)$
+is the polynomial in the $s_i$ taking the vacuum vector to $\xi$ in degree $k$.
+For $R>1$ we use the norm
+\[
+ |a|_R=\sum_{k\ge0}R^k\|\xi_k\|_2,\qquad a=\sum_k W_k(\xi_k),
+\]
+and write $\rho=R^2$. We use $\rho=11/10$ unless otherwise specified.
+\end{defn}
+
+For example $W_2(e_i\otimes e_j)=s_i s_j-\delta_{ij}1$.
+In general, on an elementary tensor with indices $i_1,\ldots,i_k$
+the Wick word is
+\[
+ \sum_{j=0}^k l_{i_1}\cdots l_{i_j}l_{i_{j+1}}^*\cdots l_{i_k}^* .
+\]
+This follows by induction, multiplying on the left by $s_i$ and
+subtracting the contraction with the first letter. Thus products
+of Wick words sum over contractions of a suffix against a prefix.
+The vacuum trace is faithful on $M$, and the degree spaces are
+invariant under the action since adjacent contractions intertwine it.
+Hence an invariant series has invariant tensors, all of even degree.
+
+\begin{lem}\label{oddwick}
+For invariant series we have
+\[
+ |aa'|_R\le C|a|_R\cdot|a'|_R,\qquad
+ C=\frac{1+1/(\rho\sqrt N)}{1-\rho^{-2}}.
+\]
+Multiplication on either side by an invariant $W_{2k}(\xi)$ costs at
+most $m_k\|\xi\|_2$ in this norm, and we have
+\[
+ m_k=\sum_{j=0}^{2k}\rho^{k-j}N^{-(j\bmod 2)/2},\qquad
+ \|W_{2k}(\xi)\|\le\left(k+1+\frac{k}{\sqrt N}\right)\|\xi\|_2 ,
+\]
+where the last estimate is in operator norm.
+\end{lem}
+\begin{proof}
+Split the indices of $\xi$ into two strings of odd lengths and regard
+its coefficients as a matrix. As in Proposition~\ref{signs}, the
+product of the corresponding free signs must reduce to the identity
+for a coefficient to be nonzero. Thus the matrix splits into blocks
+indexed by the reduced word of the first string, the inverse of the
+reduced word of the second. This word is nontrivial by parity. Its
+first letter can be sent to any of the $N$ letters by a simultaneous
+permutation of indices. Invariance gives at least $N$ blocks with
+the same Hilbert-Schmidt norm. Hence each block has operator norm
+at most $\|\xi\|_2/\sqrt N$.
+
+Each contracted letter saves $R^{-2}=1/\rho$ in the product bound.
+For an odd number of contractions we gain the additional factor
+$1/\sqrt N$ just proved. Summing gives $m_k$ for a fixed factor,
+and summing the infinite geometric series gives $C$. Finally the
+creation and annihilation formula has $k+1$ even splits and $k$ odd
+splits. Each term acts by the corresponding coefficient matrix tensored
+with the identity on the remaining letters. This proves the last bound.
+\end{proof}
+
+To see how $E$ acts on such series, let $J$ insert a normalized
+outer pair, $J\xi=N^{-1/2}\sum_i e_i\otimes\xi\otimes e_i$.
+Let $L$ insert the same pair at the left end and $D$ average the left
+and right insertions of this adjacent pair. If $V$ is the average
+of the two cyclic rotations by one letter, then $D=VJ$. We use $J$
+also from length zero, with $J^*$ zero on lengths less than $2$.
+
+\begin{lem}\label{wickaction}
+Write $a\circ h=(ah+ha)/2$ and $M_a h=a\circ h$. On positive lengths
+we have
+\[
+ E=\frac{J+J^*}{\sqrt N}+\frac{2V}{N},\qquad
+ M_d=\frac{D+D^*}{\sqrt N}+\frac{I}{N}.
+\]
+At length zero only the raising terms occur. In particular
+$\|E\|_R\le e=(\rho+\rho^{-1})/\sqrt N+2/N$.
+\end{lem}
+\begin{proof}
+In $N^{-1}\sum_i s_i W_k(\xi)s_i$ the two new letters can both
+remain, one can contract, or both can contract. These possibilities
+give the outer pair, the two rotations and the removal of the outer
+pair, respectively. On the vacuum we subtract the scalar term.
+For $d=N^{-1/2}W_2(J1)$ a single contraction simply replaces an end
+letter by itself with coefficient $1/N$. The estimate follows since
+raising and lowering cost $\rho$ and $\rho^{-1}$, respectively.
+\end{proof}
+
+The two insertions are almost orthogonal. On positive lengths we have
+\[
+ \|J^*D\|\le 1/N,\qquad \|J+D\|\le h_0=\sqrt{2+2/N},
+\]
+since contracting the shared end gives $J^*L$ equal to $1/N$ times
+a cyclic permutation, and likewise at the other end.
+
+It remains to solve one equation near $1$. We first fix the trace
+by writing $a=1+h$ with $\tau(h)=0$, and ask that $a\circ\Psi(a)$
+be scalar. The reason is simple. If $\Psi(a)>0$ is invertible and
+$a\circ\Psi(a)=\alpha 1$, then $a=\alpha\Psi(a)^{-1}$. Indeed, with $\Psi(a)$ held fixed,
+the sum of left and right multiplication by $\Psi(a)$ is bounded
+below by a positive constant on $L^2$. For
+$\alpha>0$ the rescaling $b=a/\sqrt\alpha$ solves our equation. The centered part of $a\circ\Psi(a)$ is $h-\mathcal F(h)$ for the
+map below. The constant term of $\mathcal F$ is $-d$, so $-d$ is our first
+approximation. We refine it by collecting successive powers of
+$N^{-1/2}$. The three estimates we need control the error, the rate
+of contraction and the size of the final change of variables.
+
+\begin{lem}\label{wickest}
+For $N\ge32$ put
+\[
+ \mathcal F(h)=-d-P(Eh+d\circ h+h\circ Eh).
+\]
+In the space of centered invariant self-adjoint series there is a
+Wick polynomial $h_*$ such that
+\[
+ |\mathcal F(h_*)-h_*|_R<0.000364,\qquad
+ \|\mathcal F'(h_*)\|_R<0.903,\qquad \|E(h_*+d)\|<0.083 ,
+\]
+where the last estimate is in operator norm.
+\end{lem}
+\begin{proof}
+Put $w=W_4(J^2 1)$, the nested pair tensor. We have
+$Ed=(1+w+2d)/N$. We first estimate
+\[
+ -\mathcal F'(-d)=P(E+M_d-M_d E-M_{Ed}).
+\]
+The following table bounds the blocks from a positive length to
+another positive length, before weighting by $R$.
+\[
+ \begin{array}{c|ccccc}
+ \text{change}&4&2&0&-2&-4\\ \hline
+ \text{bound}& h_0/N & (h_0+1/N)/\sqrt N & (2+6/N)/N &
+ (h_0+3/N)/\sqrt N & 2/N.
+ \end{array}
+\]
+Here are details. Every interior split of the nested pair tensor has
+matrix norm at most $1/\sqrt N$ because the outer pair crosses the split, and
+its middle split has norm $1/N$. In degree change $4$ the two terms
+up to a common factor $-1/N$ are $DJ$ and insertion of $w$ averaged
+over both ends. For left insertion, the cross term of $LJ$ and
+insertion of $w$ has norm at most $1/N$, since contracting the first
+two letters of $w$ with the normalized pair gives $1/N$ times that
+pair. The bound $h_0$ follows, and the same applies at the right.
+For change $-4$ just add the norms.
+For change $2$, apart from the one-contraction term of $-M_w/N$,
+the block is
+\[
+ \frac{1}{\sqrt N}\left(\left(1-\frac1N\right)J+
+ D\left(I-\frac2N(I+V)\right)\right).
+\]
+The parenthesis following $D$ is a contraction, so the bound follows
+from $\|J^*D\|\le 1/N$. For change $-2$ the formula has $J^*,D^*$
+in place of $J,D$. Bound the term $-2D^*V/N$ separately and apply
+the adjoint estimate to the other two terms. In change zero the leading
+terms are $(2V-DJ^*)/N=V(2I-JJ^*)/N$. The remaining terms are
+$-D^*J/N$, the middle split of $-M_w/N$, and $-2(V+I)/N^2$,
+giving the indicated bound. Multiplication of the table by
+$\rho^2,\rho,1,\rho^{-1},\rho^{-2}$ and summation gives less than $0.706$.
+
+We describe the finite calculation of $h_*$ and the errors. Write
+$[\pi]$ for the unit tensor of a noncrossing pairing of $2k$ letters,
+with coefficient $N^{-k/2}$ when the indices coincide along the pairs and
+zero otherwise. We record terms as $c N^{-i/2}[\pi]$ with $c$ integral.
+In multiplication, contracting $j$ letters and closing $l$ loops
+increases the sum of orders by $j-2l$, since a loop contributes $N$.
+This number is at least zero, because each loop uses at least $2$ contractions. In $E$ the raising term adds an outer
+pair at cost $1/\sqrt N$ and each rotation costs $1/N$. Removing the two ends
+costs $1/\sqrt N$ when they are paired and $N^{-3/2}$ otherwise, in which case we
+join their partners. On scalars only the raising term occurs.
+
+Start with $a=1$. For $i=1,\ldots,9$, append to $a$ the terms of
+order $i$ of $-P(a E(a))$. Set $h_*=a-1$ and $v=h_*+d$. The recursion
+solves $P(a+a E(a))=0$ through order $9$ and is unique since $E$
+increases order. In particular $a$ is self-adjoint. Indeed
+$a(1+E(a))$ is scalar through this order and $1+E(a)$ is invertible
+by its finite geometric series modulo higher orders. Hence the
+reverse product is also scalar through this order, and taking adjoints
+gives the same recursion. Equivalently, one can check invariance of
+the coefficients under reversal directly.
+
+For a polynomial $y$ with coefficients $c_{i,\pi}$ use the following
+bounds at each order and half-length.
+\[
+ B_{ik}(y)=Q^i\left(\prod_{j=1}^{k-1}(1+jQ^2)
+      \sum_{\pi\,\text{on }2k}c_{i,\pi}^2\right)^{1/2},
+ \qquad Q=0.176777\ge 1/\sqrt N.
+\]
+Indeed each pairing joins odd to even positions and thus describes
+a permutation of $k$ letters. For permutations $\sigma,\omega$ the Gram
+entry is $N^{\#\mathrm{cycles}(\sigma^{-1}\omega)-k}$. Summing over
+all permutations bounds the row sums by the displayed product, by
+inserting a new letter as a fixed point or after any previous letter.
+This also bounds the norm of the Gram matrix.
+
+Let $f$ be $P(a+E(a)+h_* E(a))$ retaining in the last product all
+contractions of terms whose input orders sum to at most $10$. The finite sums needed
+are as follows, with $1/\sqrt N$ replaced by $Q$ throughout their bounds.
+\[
+\begin{aligned}
+ \sum_{i,k}\rho^k B_{ik}(f)&<0.000129,\\
+ \sum_{i+j>10,\ k,l\ge0}
+   B_{ik}(h_*) B_{jl}(E(a))\min(m_k \rho^l,m_l \rho^k)&<0.000235,\\
+ \sum_{i,k}m_k\big(e B_{ik}(v)+B_{ik}(E(v))\big)&<0.197,\\
+ \sum_{i,k}(k+1+Qk)B_{ik}(E(v))&<0.083 .
+\end{aligned}
+\]
+For reproducibility the accompanying program \texttt{small32.py}
+evaluates these sums by rational arithmetic, rounding square roots up
+to multiples of $10^{-15}$. The first two lines bound the residual
+since symmetrization cannot increase the norm.
+The split into two sums is by input orders. In particular we keep
+every term of $E(a)$, even beyond order $10$. The cutoff applies only
+to $h_* E(a)$. As a check the numbers of terms with nonzero
+coefficients in $h_*$, $E(a)$ and $f$, counting different orders
+separately, are $7611,16109,25989$ respectively.
+The third line bounds the derivative correction
+$P(M_v E+M_{E(v)})$, and the fourth gives the operator norm bound.
+\end{proof}
+
+The supplementary program \texttt{verify.py} checks the derivative
+table independently at $N=32$ and input lengths $2,4,6,8,10$.
+In the pairing bases it tests positivity of the difference between
+the squared bound times the input Gram matrix and the pullback of
+the output Gram matrix. The estimates above apply to all lengths.
+The same program checks the numerical inequalities used below in
+Sections~2 and 5-8 at the indicated endpoints.
+
+\section{Normalizing a semicircular family}
+
+We use the polynomial in Lemma~\ref{wickest} as the starting point
+for the iteration of $\mathcal F$. We need to control both the size of the
+normalizing operator $b$ and its condition number. The bound on
+$\|b\|$ will allow us to invert the radial Jacobian in Section~3.
+The bound on $\|b\|\cdot\|b^{-1}\|$ will enter the estimate for
+the reciprocal function in Section~5.
+
+\begin{lem}\label{scaling}
+For $N\ge32$ there is an invariant positive invertible $b\in M$ with
+$\Psi(b)=b^{-1}$. We can arrange
+\[
+ \|b\|\cdot\|b^{-1}\|<3,\qquad \|b\|<2.5 .
+\]
+The powers $b^{\pm1/2},b^{\pm1}$ admit approximation by polynomials
+in operator norm with their difference quotients converging in spatial
+tensor norm.
+\end{lem}
+\begin{proof}
+The quadratic term of $\mathcal F$ has bilinear norm at most $Ce<2.8$.
+The preceding lemma gives a contraction on $|h-h_*|_R\le0.005$, since
+\[
+ \begin{split}
+ 0.000364+0.903(0.005)+2.8(0.005)^2&<0.005,\\
+ 0.903+2(2.8)(0.005)&<1 .
+ \end{split}
+\]
+Write $h$ for its fixed point and set $z=E(1+h)$.
+On length $2k$ with $k\ge1$, the cost of $E$ from Wick norm to
+operator norm is at most
+\[
+ \frac1{\rho^k}\left(\frac{k+2}{\sqrt N}+\frac{5k+2}{N}
+                      +\frac{2k}{N^{3/2}}\right)
+ <1.5.
+\]
+Indeed all interior splits of $J\xi$ gain $1/\sqrt N$ from the outer pair,
+and the remaining terms use Lemma~\ref{oddwick}. With $1/\sqrt N$
+replaced by $Q=0.176777$, the quotient of this affine numerator
+by $\rho^k$ takes its maximum at $k=9$.
+
+We have $z=d-Ed+E(h+d)$ with $\|E(h+d)\|<0.083+1.5(0.005)$.
+Put $A=1-2/N$ and $w=W_4(J^2 1)$ as before. The pure creation terms of $Ad-w/N$ insert
+$A J1/\sqrt N$ and $-J^2 1/N$ on the left. Their sum has norm at most
+$\sqrt{A^2/N+1/N^2+2A/N^{5/2}}$, by the same cross term estimate as
+in degree change $4$ above. The pure annihilation terms are the
+adjoints. Adding the interior splits gives
+\[
+ \|d-Ed+1/N\|\le
+ 2\sqrt{\frac{A^2}{N}+\frac1{N^2}+\frac{2A}{N^{5/2}}}
+ +\frac A N+\frac1N\left(\frac2{\sqrt N}+\frac1N\right)<0.381,
+\]
+since each summand is increasing in $1/\sqrt N$ up to $Q$. Thus
+$0.497\,1\le 1+z\le 1.472\,1$.
+The fixed point equation reads $(1+h)\circ(1+z)=\alpha 1$.
+Writing $U=(1+z)^{-1}$, the unique solution is $1+h=\alpha U$,
+by invertibility of the sum of left and right multiplication by
+$1+z$ on $L^2$. Taking traces gives $\alpha=1/\tau(U)$.
+Since $\Psi(1+h)=1+z$, the operator $b=U/\sqrt{\tau(U)}$ has the
+desired property. The spectral bounds give
+$\|b\|\cdot\|b^{-1}\|\le1.472/0.497$ and
+$\|b\|\le\sqrt{1.472}/0.497$.
+
+Finally $|z|_R<\infty$, and $\partial_i W_k$ splits at each occurrence
+of $i$ into the corresponding two Wick words. A split after $j$
+preceding letters is bounded in spatial tensor norm by
+$(j+1)(k-j)\|\xi_k\|_2$. Indeed expand both Wick words into creations
+and annihilations. Each term is an ampliation, up to permutations, of
+a matrix of coefficients of Hilbert-Schmidt norm at most $\|\xi_k\|_2$.
+The polynomial loss is absorbed by $R^k$. For powers of $1+z$ the
+binomial series and its termwise difference quotients converge by
+$\|z\|<1$ and the product rule. Truncating first this series and then
+the Wick series of $z$ proves the assertion.
+\end{proof}
+
+For $N\ge48$ there is a shorter verification of Lemma~\ref{scaling}
+which avoids the finite calculation in Lemma~\ref{wickest}. Take
+$\rho=13/10$ and center the iteration at $-d$. Write $u=W_4(L^2 1)$
+for the adjacent pair tensor. The Wick rules give
+\[
+ Ed=\frac{1+w+2d}{N},\qquad d^2=\frac{1+u+d}{N}.
+\]
+In $\mathcal F(-d)+d=P(Ed+d^2-d\circ Ed)$ the terms in lengths $2,4,6$
+are respectively
+\[
+ \frac{2N-3}{N^2}d,\qquad \frac{(N-1)w+(N-2)u}{N^2},
+ \qquad -\frac{D w}{N^{3/2}} .
+\]
+Indeed the one and two contractions in $d\circ w$ give $w/N$ and
+$d/N$. Since $\langle u,w\rangle_2=1/N$, the residual is bounded by
+\[
+ \frac{(2-3/N)\rho}{N^{3/2}}+\frac{(1-1/N)h_0\rho^2}{N}
+ +\frac{\rho^3}{N^{3/2}}<0.064 .
+\]
+With this $\rho$, the derivative table gives $\|\mathcal F'(-d)\|_R<0.557$.
+For the bilinear term $a\circ Eh$, the raising term $J/\sqrt N$ in $E$
+has a gain $1/\sqrt N$ at every interior split. On input length $2k\ge2$
+its contribution to the product bound is at most
+\[
+ \frac{\rho}{\sqrt N}\left(1+\frac1{\sqrt N}\sum_{j=1}^{2k+1}\rho^{-j}
+ +\rho^{-2k-2}\right)
+ \le\frac{\rho}{\sqrt N}\left(1+\frac{\rho^{-1}+\rho^{-2}+\rho^{-3}}{\sqrt N}
+ +\rho^{-4}\right),
+\]
+since $1-\rho/((\rho-1)\sqrt N)>0$. For the other terms add
+$C(2/N+1/(\rho\sqrt N))$.
+The total is less than $0.719$. Thus the ball $|h+d|_R\le0.24$
+is preserved and the iteration contracts, since
+\[
+ 0.064+0.557(0.24)+0.719(0.24)^2<0.24,\qquad
+ 0.557+2(0.719)(0.24)<1 .
+\]
+At $N=48$ the estimate from Wick norm to operator norm takes
+its largest value at $k=3$, giving a bound $0.498$.
+Hence
+\[
+ \|z+1/N\|\le
+ \left(1-\frac2N\right)\left(\frac2{\sqrt N}+\frac1N\right)
+ +\frac1N\left(2+\frac3{\sqrt N}\right)+0.498(0.24)<0.467 .
+\]
+This gives $0.512\,1\le 1+z\le 1.467\,1$. The argument of
+Lemma~\ref{scaling} from the scalar equation onwards applies unchanged.
+
+We now return to $N\ge32$. Set
+\[
+ r=b^{-1},\qquad x_i=N^{-1/2}b^{1/2}s_i b^{1/2},\qquad
+ \Phi_x(h)=\sum_i x_i h x_i .
+\]
+Then $\sum_i x_i^2=1$ and $s_i=\sqrt N\,r^{1/2}x_i r^{1/2}$.
+By Proposition~\ref{gaussianrow} the family $x$ has the real sphere
+law. In particular
+\[
+ W^*(x)=L^\infty(S^{N-1}_{\mathbb R,+}),\qquad W^*(x,r)=M.
+\]
+
+We need estimates for the same coefficients acting on $2$ different
+Hilbert spaces. In the first estimate we allow countably many extra
+free semicirculars. We continue to write $F_k$ for the free group on $k$ generators,
+allowing $k=\infty$ for a countably infinite set of generators.
+
+\begin{lem}\label{twobounds}
+For $N\ge32$ we have
+\[
+ -0.417 I\le \Psi\le1.417 I,\qquad
+ \left\|\sum_i x_i\otimes x_i^{opp}\right\|<1 .
+\]
+The first bound is on $L^2(M*L(F_\infty))$ and the second is in
+the spatial tensor product.
+\end{lem}
+\begin{proof}
+The same Wick calculation with the extra free semicirculars as
+additional letters gives $\|\Psi-\Pi\|_{2\to2}\le 2/\sqrt N+2/N<0.417$.
+Indeed the outer pair insertion still has norm one and the rotations
+now include projections onto the first $N$ letters at the moved
+position. For the spatial norm write $x_i=A_i+A_i^*$ where
+$A_i=N^{-1/2}b^{1/2}l_i b^{1/2}$. The row $(A_i)_i$ has norm at most
+$\|b\|/\sqrt N$ and the column of the $x_i^{opp}$ has norm one. The sum
+and its adjoint therefore give a bound $2\|b\|/\sqrt N<1$.
+\end{proof}
+
+\section{The radial conjugate variable}
+
+The equation $s_i=\sqrt N\,r^{1/2}x_i r^{1/2}$ allows us to vary
+the radius while keeping the direction fixed. We compute the divergence
+of this variation in the original semicircular coordinates. The two
+terms of the resulting conjugate variable come from the Gaussian
+quadratic form and the change of variables, respectively.
+
+Write $\mathcal D=M\bar\otimes M^{opp}$ and $Tr=\tau\otimes\tau$
+on $\mathcal D$, extended to matrices by summing the diagonal traces.
+We identify $a\otimes b^{opp}$ with the elementary map $h\to ahb$,
+so multiplication corresponds to composition. We compute free Jacobians
+in matrices over $\mathcal D$. In particular, when we invert a spatial
+tensor we use the inverse inside $\mathcal D$ only. Following Voiculescu \cite{vfive}, for polynomials
+over $W^*(x)$ we denote by $\partial_r$ the formal difference quotient
+which kills the coefficients and takes $r$ to $1\otimes1$.
+
+\begin{prop}\label{score}
+For every polynomial $H$ in $r$ with coefficients in
+$W^*(x)=L^\infty(S^{N-1}_{\mathbb R,+})$ we have
+\[
+ \tau\big((N\Phi_x(r)-(N-1)r^{-1})H\big)=Tr(\partial_r H).
+\]
+In particular the expression inside parentheses is the conjugate
+variable of $r$ relative to the real sphere.
+\end{prop}
+\begin{proof}
+First take coefficients polynomial in $x$. Put $a=r^{1/2}$,
+$C_r h=aha$ and $A=\sqrt N\,C_r$, acting also diagonally on columns.
+Write $R=J_s r$, $X=J_s x$, with the output index first. We use
+the column $V$ and the row $T_x$ given by
+\[
+ (Vh)_i=A'[h]x_i,\qquad T_x k=\sum_i(x_i k_i+k_i x_i).
+\]
+Differentiating $s=Ax$ and $\sum_i x_i^2=1$ gives
+\[
+ I=AX+VR,\qquad T_x X=0 .
+\]
+These identities follow by polynomial approximation in
+Lemma~\ref{scaling}. The limiting Jacobians are unambiguous since
+semicircular difference quotients are closable in $L^2$, by integration
+by parts against polynomial tensors. For functions of $r$ we may also
+differentiate the power series about $\|r\|1$. Indeed
+$\left\|1-r/\|r\|\right\|<1$, so for the square root and its inverse the first
+and second derivative series converge absolutely in projective tensor
+norm. They can therefore be composed with the spatial Jacobians above.
+
+We first recover $R$ from the two identities. Put
+$\Omega_x=\sum_i x_i\otimes x_i^{opp}$. We have
+\[
+ (A^{-1}Vh)_i=a^{-1}a'[h]x_i+x_i a'[h]a^{-1}.
+\]
+Applying $T_x$ gives the sum of $a^{-1}a'[h]+a'[h]a^{-1}$ and
+its image under $\Phi_x$, since $\sum_i x_i^2=1$. The sum inside
+$\Phi_x$ is $a^{-1}ha^{-1}$ by differentiation of $a^2=r$. Hence
+\[
+ W=T_x A^{-1}V=(I+\Omega_x)C_r^{-1}.
+\]
+In particular $W$ is invertible in $\mathcal D$ by
+Lemma~\ref{twobounds}. Applying $T_x A^{-1}$ to $I=AX+VR$ and
+then multiplying by $V$ on the right gives successively
+\[
+ R=W^{-1}T_x A^{-1},\qquad RV=1,\qquad XV=0 .
+\]
+Thus $J_s H\,V=\partial_r H$ by the chain rule, since this
+differentiation fixes every coefficient of $H$.
+
+Use a dot for variation of $r$ in direction $H$, keeping $x$ fixed.
+In differentiating $VH=A'[H]x$ with respect to $s$, the terms
+coming from $x,r,H$ give respectively
+\[
+ J_s(VH)=\dot A X+\dot V R+V J_s H.
+\]
+Here $\dot V h=A''[H,h]x$, by symmetry of the second derivative.
+Substitute $X=A^{-1}(I-VR)$ and cycle the rectangular factors
+under the trace. The result is
+\begin{align*}
+ Tr(J_s(VH))
+ &=N\,Tr(\dot A A^{-1})+Tr\big(R(\dot V-\dot A A^{-1}V)\big)
+      +Tr(\partial_r H)\\
+ &=N\,Tr(\dot A A^{-1})+Tr(W^{-1}\dot W)+Tr(\partial_r H).
+\end{align*}
+Indeed differentiating $T_x A^{-1}V$ gives
+$\dot W=T_x A^{-1}(\dot V-\dot A A^{-1}V)$. On the other hand,
+from $W=(I+\Omega_x)C_r^{-1}$ we get $\dot W=-W\dot A A^{-1}$.
+Thus the second trace cancels one of the $N$ copies of the first.
+The two multiplication terms of $\dot A A^{-1}$ have total trace
+\[
+ Tr(\dot A A^{-1})=2\tau(a^{-1}a'[H])=\tau(r^{-1}H).
+\]
+Finally semicircular integration by parts gives
+\[
+ Tr(J_s(VH))=\sum_i\tau(s_i(VH)_i)=N\tau(\Phi_x(r)H).
+\]
+The last equality follows by varying
+$\frac12\sum_i\tau(s_i^2)=\frac N2\tau(r\Phi_x(r))$ at fixed $x$
+and using the trace symmetry of $\Phi_x$. Comparing the two formulas
+proves the assertion. Bounded strong approximation of the coefficients
+gives the general case.
+\end{proof}
+
+For scalar variables the same expression reduces to $Nr-(N-1)/r$,
+the negative logarithmic derivative of the classical radial density
+proportional to $r^{N-1}e^{-Nr^2/2}$.
+
+\section{Separating one variable}
+
+Guionnet and Shlyakhtenko studied free diffusions for convex
+potentials \cite{gsdiff} and introduced free monotone transport
+\cite{gs}. For transport with convex potentials see Dabrowski,
+Guionnet and Shlyakhtenko \cite{dgs}, and for conditional transport
+see Jekel \cite{jekel}. Our problem is to leave a coefficient algebra
+$B$ fixed and replace a single variable $X$ by a semicircular free
+from $B$. Take a standard semicircular $S$ free from $B,X$.
+The curve $Y(t)=X\cos t+S\sin t$ joins $X$ to $S$. We want to
+reach a semicircular inside $W^*(B,X)$. To do this we
+retain only the conditional expectation of the velocity given
+$B,Y(t)$. We will approximate this velocity by reversible changes of
+variables and compare the two motions in both directions.
+
+Let $B\subset M$ be tracial von Neumann algebras with faithful normal
+trace $\tau$ and $X=X^*\in M$. The conjugate variable $J(X)$ relative
+to $B$ is the element of $L^2(W^*(B,X))$, when it exists, satisfying
+\[
+ \tau(J(X)H(X))=(\tau\otimes\tau)(\partial_X H(X))
+ \qquad (H\in B\langle X\rangle).
+\]
+Here we differentiate formal polynomials with $\partial_X X=1\otimes1$
+and $\partial_X B=0$. One may first use a weakly dense unital
+$*$-subalgebra of $B$ by bounded strong approximation. The identity
+persists upon adjoining free variables to the coefficients. Indeed,
+on a centered alternating word from $W^*(B,X)$ and the new free algebra
+involving a letter of the latter, each differentiation leaves at least
+one side of trace zero. The left hand side vanishes as well.
+
+Work in $\mathcal M=M*L(F_\infty)$ and consider functions of one
+self-adjoint variable over $B$. A trace polynomial is a polynomial
+with coefficients in $B$ allowing also scalar traces of such polynomials.
+We use smooth functions $K_j$ on bounded self-adjoint inputs in
+$\mathcal M$, with self-adjoint values, approximable on operator norm
+balls together with their first derivative in operator norm by trace
+polynomials over $B$. We require, with a common constant $L$,
+\[
+ \|K_j(z)-K_j(w)\|_2\le L\|z-w\|_2,\qquad
+ \|K_j(z)\|\le L(1+\|z\|).
+\]
+We allow $K=\lim_j K_j$ uniformly in $L^2$ on each operator norm ball,
+including constant sequences. These conditions apply to finite sums of
+$a f(z)b$ with $a,b\in B$ and $f$ smooth with derivative constant off
+a compact interval, by Fourier inversion on the compactly supported
+part of $f'$ and the exponential difference formula. The approximation implies that $K$
+preserves subalgebras containing $B$ and commutes with trace preserving
+automorphisms fixing $B$ pointwise.
+
+We begin with a change of variables which allows the position to
+move while preserving its joint law with the coefficients.
+
+\begin{lem}\label{hamflow}
+Let $Z=Z^*\in\mathcal M$ have conjugate variable $D(Z)$ over $C$, with $D$
+satisfying the same regularity assumptions as $K$ with $C$ in place
+of $B$. For a standard semicircular $P$ free from $C,Z$ the flow
+\[
+ Z'=P,\qquad P'=-D(Z)
+\]
+acts by trace preserving automorphisms of $W^*(C,Z,P)$ fixing $C$.
+\end{lem}
+\begin{proof}
+The Lipschitz bound gives an invertible flow on $L^2$. For bounded
+initial data the solutions stay bounded in operator norm on finite
+time intervals, by the linear growth estimate on Euler sums and
+$L^2$ closedness of operator norm balls.
+
+To prove preservation of the joint law with $C$, take a scalar test
+$G$ given by the trace of a word in $Z,P$ and $C$. We have
+\[
+ dG(Z,P)[P,-D(Z)]=0.
+\]
+Indeed, marking an occurrence of $Z$ and inserting $P$, then integrating
+by parts in $P$, gives a sum over pairs of marked letters $Z,P$. Each pair
+contributes the product of the traces of the two remaining arcs. Marking
+$P$ first and integrating by parts in $Z$ gives the same sum with a minus
+sign. The product rule extends this to products of traces.
+
+Let $G_u^j$ be the test after time $u$ under the smooth approximate
+flow with $D_j$ replacing $D$. The preceding identity holds with
+$G_u^j$ in place of $G$, still at the original point in the direction
+$(P,-D(Z))$. Indeed the Euler scheme for the smooth flow and its
+first variation converge in operator norm on finite time intervals.
+For the variation, differentiate the integral equation and use
+Gronwall's inequality. The derivative of $D_j$ is bounded and uniformly
+continuous on the ball containing the trajectories, by the assumed
+polynomial approximation. Each finite scheme and its first variation
+in turn admit trace polynomial approximation by composition.
+Differentiating the flow law at time zero in the initial variables gives
+\[
+ \frac{d}{du}G_u^j(Z,P)
+ =dG_u^j(Z,P)[P,-D_j(Z)]
+ =dG_u^j(Z,P)[0,D(Z)-D_j(Z)] .
+\]
+On compact time intervals the derivative of the approximate flow is
+bounded in $L^2$ by the common Lipschitz estimate. The derivative of the
+test is bounded in $L^2$ on the common operator norm ball by the product
+rule. Integration and $L^2$ convergence of the flows now prove the
+assertion. The inverse flow recovers the inputs, so the two pairs
+generate the same algebra over $C$. This proves the lemma.
+\end{proof}
+
+From now on assume $J(X)=K(X)$ over $B$ and, for some $m>0$,
+\[
+ \langle K(z)-K(X),z-X\rangle_2\ge m\|z-X\|_2^2
+ \qquad (z=z^*\in\mathcal M).
+\]
+We can restrict to $M=W^*(B,X)$. Use one of the extra semicircular
+generators as $S$ and reserve the rest as momenta. Put $T=\pi/2$.
+For $0<t\le T$ write
+\[
+ a=\cos t,\quad b=\sin t,\quad Y=Y(t)=aX+bS,\quad O=Y'(t)=-bX+aS.
+\]
+Use $C=W^*(B,Y)$. The conjugate variable of $X$ over $C$ is
+\[
+ D_{t,Y}(X),\qquad D_{t,y}(z)=K(z)+\frac{a^2}{b^2}z-\frac a{b^2}y.
+\]
+Indeed $\partial_X-(a/b)\partial_S$ annihilates $Y$, sends $X$ to
+$1\otimes1$, and has integration by parts variable $K(X)-(a/b)S$.
+Testing on polynomials in $Y$ over $B$ gives $E_C K(X)=(a/b)E_C S$,
+where $E_C$ denotes trace preserving conditional expectation. Thus the
+conditional velocity of the first coordinate is
+\[
+ v=E_C O=b E_C(K(X)-X).
+\]
+Apply Lemma~\ref{hamflow} with $Z=X$ and $D=D_{t,Y}$, keeping $Y$
+fixed. We use a fresh free semicircular momentum at each step.
+The output $Q$ replaces $X$ and $(Y-aQ)/b$ replaces $S$. Since
+$W^*(B,X,S)=W^*(C,X)$, the change extends to an automorphism of
+$\mathcal M$ fixing the unused generators. It also fixes all earlier
+outgoing momenta, which are free from the current pair and $B$.
+
+The point of these automorphisms is that our estimate at $X$ still holds
+with the current $Q$ in its place. Indeed apply the estimate to
+the inverse image of the comparison point and use that the automorphism
+fixes $B$ and intertwines $K$. The same applies after any number
+of such changes and for either time direction.
+
+We next compare the positions of two evolutions with the same initial
+momentum. Only one of them has to start on this orbit.
+
+\begin{lem}\label{hamstep}
+Consider two flows with the same fresh semicircular momentum. Use
+$D_{t,Y}$ starting at $X$ and $D_{t,y}$ starting at an arbitrary
+self-adjoint position in $\mathcal M$, with $y=y^*\in\mathcal M$. Put
+\[
+ \lambda=m+a^2/b^2,\qquad d=\frac{a}{m b^2+a^2}\|y-Y\|_2 .
+\]
+If $e$ is the position difference in time rescaled by $\sqrt\lambda$,
+we have
+\[
+ \|e(\pm\eta)\|_2\le\theta\|e(0)\|_2+c_4 d
+\]
+for some $\eta>0$, $0<\theta<1$ and $c_4>0$ independent of $t$
+and the starting data.
+\end{lem}
+\begin{proof}
+The common momentum gives $e'(0)=0$. Subtract the equations and
+divide by $\lambda$. By the estimate at the moving reference position
+we have
+\[
+ \|e''\|_2\le c_1\|e\|_2+d,\qquad
+ \langle e'',e\rangle_2\le-\|e\|_2^2+d\|e\|_2 ,
+\]
+where $c_1=\max(1,L/m)$. For small $|u|$ the integral
+equation gives
+\[
+ \|e(u)-e(0)\|_2+|u|\cdot\|e'(u)\|_2
+ \le c_2 u^2(\|e(0)\|_2+d).
+\]
+Indeed take the supremum of the first estimate for $e''$ on the
+interval and absorb the resulting $c_1 u^2/2$ term. Hence
+$(\|e\|_2^2)''/2\le\|e'\|_2^2-\|e\|_2^2/2+d^2/2
+\le-\|e(0)\|_2^2/8+c_3d^2$ on a sufficiently short fixed interval.
+Integrating twice up to either $\eta$ or $-\eta$ and taking square
+roots gives the result.
+\end{proof}
+
+One step will mean a flow of duration $\eta/\sqrt\lambda$, taken
+with a fresh momentum, and a reverse step uses the negative duration.
+Split the extra semicirculars into $2$ infinite families and reserve
+the second for auxiliary momenta. Write $\mathcal M_0$ for the
+algebra generated by $M$ and the first family, which includes $S$.
+For any $B\subset\mathcal P\subset\mathcal M_0$ and bounded
+$y=y^*\in\mathcal P$, start at zero and use $l$ steps with input $y$
+and auxiliary momenta $P_1,\ldots,P_l$. Write $Z_l(y)$ for the final
+position. Put
+\[
+ R_t(z)=b(K(z)-z),\qquad V_{t,l}(y)=E_{\mathcal P}R_t(Z_l(y)).
+\]
+This gives the desired approximation to the conditional velocity.
+
+\begin{lem}\label{velocity}
+The element $V_{t,l}(y)$ belongs to $W^*(B,y)$ and is independent of
+$\mathcal P$ and the auxiliary momenta. We have
+\[
+ \|V_{t,l}(y)-v\|_2\le c_5(\|y-Y\|_2+\theta^l)
+\]
+with $c_5$ independent of $y,t,l$. If $\mathcal P$ contains $X,S$
+and $Q_l$ is the position after $l$ steps starting at $X$ with
+input $Y$, then
+\[
+ \|E_{\mathcal P}Q_l-E_C X\|_2\le2\theta^l\|X\|_2
+\]
+for either choice of time direction.
+\end{lem}
+\begin{proof}
+Put $A=W^*(B,y)$ and $H=W^*(P_1,\ldots,P_l)$. The equations
+give $R_t(Z_l(y))\in W^*(A,H)$.
+On this algebra $E_{\mathcal P}=E_A$. Indeed the linear span of $A$
+and the reduced words from $A,H$ involving a centered letter from $H$
+is dense in $L^2(W^*(A,H))$. Every such word is orthogonal to
+$L^2(\mathcal P)$ by freeness of $H$ and $\mathcal P$. This proves
+both the range assertion and independence of the ambient algebra.
+Any other choice of free momenta gives the same answer, since the
+isomorphism over $A$ matching the momenta intertwines the flows and
+the expectations onto $A$. More generally a trace preserving
+isomorphism matching $2$ inputs over $B$ matches their velocities.
+Indeed it extends to the free products with the auxiliary momenta,
+and trace polynomial approximation intertwines $K$ under this extension.
+
+Enlarge $\mathcal P$ to include $X,S$ and use the same momenta for
+the three positions $Z_l(y), Z_l(Y), Q_l$. The law of $Q_l$
+over $C$ is that of $X$. Iterating Lemma~\ref{hamstep} gives
+\[
+ \|Z_l(y)-Q_l\|_2\le\theta^l\|X\|_2+c_4 d/(1-\theta),\qquad
+ \|Z_l(Y)-Q_l\|_2\le\theta^l\|X\|_2 .
+\]
+Since $E_C R_t(Q_l)=v$, we can write
+\[
+ V_{t,l}(y)-v
+ = E_{\mathcal P}\big(R_t(Z_l(y))-R_t(Z_l(Y))\big)
+   +E_C\big(R_t(Z_l(Y))-R_t(Q_l)\big).
+\]
+The first bound follows by the Lipschitz estimate for $R_t$,
+since $a^2+mb^2\ge\min(1,m)$. For the second, the projections of
+$Z_l(Y)$ onto $\mathcal P$ and $C$ agree and $E_C Q_l=E_C X$. Thus
+\[
+ E_{\mathcal P}Q_l-E_C X=(E_{\mathcal P}-E_C)(Q_l-Z_l(Y)),
+\]
+which gives the result in both directions. The same proof applies to
+any fresh momenta free from $\mathcal P$, by equality of the joint laws.
+\end{proof}
+
+All these estimates hold for the images of $X,S$ under the preceding
+automorphisms in $\mathcal M_0$, with the corresponding $Y,v$.
+We now integrate the approximating velocity. Fix $\epsilon>0$ and $l$.
+To check continuity in $t$ on $[\epsilon,T]$, write each step on the fixed time interval
+$[0,\eta]$ with vector field
+\[
+ (Z,P)\to\lambda^{-1/2}\big(P,-D_{t,y}(Z)\big).
+\]
+The scalar coefficients and their $t$ derivatives are bounded there.
+The field is uniformly Lipschitz in $Z,P,y$ for the $L^2$ norm and
+continuous in $t$ uniformly on bounded $L^2$ sets. The integral equation
+and Gronwall's inequality give the same properties for each step,
+hence by composition and projection for $V_{t,l}$. By density we get
+an invertible flow $U^l_{s,t}$ of $\dot y=V_{t,l}(y)$ on the self-adjoint
+part of $L^2(\mathcal M_0)$, from time $s$ to time $t$. Both directions
+preserve the self-adjoint part of $L^2(\mathcal P)$ for each input
+algebra and commute with the isomorphisms above, by uniqueness.
+The Lipschitz bounds for this flow may depend on $l,\epsilon$.
+
+We compare this flow with a path made of small rotations, changing
+the pair at each node without changing its rotated first coordinate.
+Subdivide $[s,T]$ with $0<s<T$ into $n$ equal intervals of length $h$,
+with endpoints $t_i$. Begin with $X,S$. At each $t_i$, including
+both endpoints, take $k$ conditional steps with fresh momenta in
+$\mathcal M_0$. Write $(X_i^-,S_i^-)$ and $(X_i^+,S_i^+)$ for the
+pairs before and after the steps. With $a_i=\cos t_i$, $b_i=\sin t_i$,
+we have
+\[
+ Y_i=a_i X_i^-+b_i S_i^-=a_i X_i^++b_i S_i^+,\qquad
+ O_i^\pm=-b_i X_i^\pm+a_i S_i^\pm .
+\]
+The input at the next node is the output at the current node. Hence
+\[
+ Y_{i+1}=(\cos h)Y_i+(\sin h)O_i^+,\qquad
+ Y_{i-1}=(\cos h)Y_i-(\sin h)O_i^- ,
+\]
+whenever the indices occur. Each pair has the joint law of $X,S$ with
+$B$. Thus $Y_0=X\cos s+S\sin s$ and $Y_n$ is standard semicircular
+free from $B$. We allow the comparison to begin at a later node
+so as to use the same path for several approximating flows.
+
+\begin{lem}\label{rotatepath}
+Fix $s\le\epsilon<T$ with $(\epsilon-s)/(T-s)$ rational and let
+$n\to\infty$ through subdivisions containing $\epsilon$. Taking
+$k=n$, for each fixed $l$ we have
+\[
+ \begin{split}
+ \limsup_n\|U^l_{\epsilon,T}(X)-Y_n\|_2
+     &\le c_7(\epsilon+\theta^l),\\
+ \limsup_n\|U^l_{T,\epsilon}(Y_n)-X\|_2
+     &\le c_7(\epsilon+\theta^l),
+ \end{split}
+\]
+where $c_7$ is independent of $s,\epsilon,l$.
+\end{lem}
+\begin{proof}
+Let $\epsilon=t_r$. We have $\|Y_r-X\|_2\le c\epsilon$, since
+$\|Y_0-X\|_2\le cs$ and each increment is bounded by $ch$ in $L^2$.
+For $i\ge r$ write $\mathcal P_i$ for the past, generated by $B$, the original
+pair and the incoming momenta used strictly before node $i$. Put
+$C_i=W^*(B,Y_i)$ and $v_i=E_{C_i}O_i^-=E_{C_i}O_i^+$, where equality
+holds since the change of variables fixes $C_i$. We have
+\[
+ \|E_{\mathcal P_i} O_i^+-v_i\|_2
+ \le 2\theta^k\|X\|_2/\sin\epsilon
+\]
+by Lemma~\ref{velocity} and $O_i^+=(a_iY_i-X_i^+)/b_i$.
+
+For the reverse path start with the final pair and feed the outgoing
+momenta back in reverse order, taking negative steps. Each step inverts
+the corresponding forward flow with the same fixed $Y_i$. In particular
+at the last node this recovers $(X_n^-,S_n^-)=(X_{n-1}^+,S_{n-1}^+)$.
+Rotating the angle back by $h$ thus recovers the very same element
+$Y_{n-1}$, and induction gives all the original $Y_i$. The outgoing
+momenta form a free semicircular family free from the final pair and
+$B$, since the whole change is an automorphism carrying the incoming
+variables to the outgoing ones. Thus for the reverse past generated by
+$B$, the final pair and the outgoing momenta at nodes strictly after
+$i$, the same projection estimate applies to $O_i^-$.
+
+Compare $Y_i$ with $w_i=w(t_i)$ for $w(t)=U^l_{\epsilon,t}(X)$.
+The function $t\to V_{t,l}(w(t))$ is continuous on $[\epsilon,T]$.
+Writing $\omega$ for its modulus of continuity in $L^2$, integration
+gives
+\[
+ \|w_{i+1}-w_i-hV_{t_i,l}(w_i)\|_2\le h\omega(h)=o(h)
+\]
+uniformly in $i$ for fixed $\epsilon,l$. Put $d_i=\|w_i-Y_i\|_2$.
+The difference $w_i-Y_i$ belongs to $L^2(\mathcal P_i)$, so that
+the centered term $O_i^+-E_{\mathcal P_i}O_i^+$ is orthogonal to it.
+Subtracting the increments and expanding the square now gives
+\[
+ d_{i+1}^2\le d_i^2+
+ 2h d_i\|V_{t_i,l}(w_i)-E_{\mathcal P_i}O_i^+\|_2+o(h).
+\]
+Indeed both increments are $O(h)$ in $L^2$, and the $d_i$ are
+bounded for fixed $\epsilon,l$. Using the velocity and projection
+estimates and $2uv\le u^2+v^2$, we obtain
+\[
+ d_{i+1}^2\le(1+c_6 h)d_i^2+
+ c_6 h(\theta^{2l}+\theta^{2k}/\sin^2\epsilon)+o(h).
+\]
+Here $c_6$ is independent of $s,\epsilon,l,k,n$. The reverse comparison
+starts the deterministic trajectory at $Y_n$ and uses the reverse
+past and $O_i^-$. It has the same bounds, including uniformity of
+the remainder in $n,k$ for fixed $\epsilon,l$. Indeed the trajectory
+$U^l_{T,t}(Y_n)$ and its velocity are the images of $U^l_{T,t}(S)$
+and its velocity under the isomorphism over $B$ taking $S$ to $Y_n$.
+Their modulus of continuity is therefore independent of the subdivision.
+Iterate the bounds with $k=n$ over $[\epsilon,T]$. The total
+remainder tends to zero since $nh\le T$. The forward initial
+error is at most $c\epsilon$, and the reverse initial error is zero.
+In the reverse estimate add $\|Y_r-X\|_2$ at the end. This proves
+both assertions.
+\end{proof}
+
+We can now separate $X$ from the coefficients. The reverse estimate
+lets us recover $X$ without a uniform Lipschitz bound on the inverse flows.
+
+\begin{thm}\label{transport}
+Suppose $J(X)=K(X)$ relative to $B$ with $K$ as above. Assume that for
+some $m>0$ we have
+\[
+ \langle K(z)-K(X),z-X\rangle_2\ge m\|z-X\|_2^2
+\]
+for every bounded self-adjoint $z\in\mathcal M$. Then there is a standard
+semicircular $\xi$ free from $B$ with $W^*(B,\xi)=W^*(B,X)$. Suppose also
+that $\gamma$ is a trace preserving involutive automorphism of $M$
+with $\gamma(B)=B$ and $\gamma X=\sigma X$ for $\sigma=\pm1$.
+Extend $\gamma$ to the extra free semicirculars by the same sign.
+If $K(\sigma\gamma z)=\sigma\gamma K(z)$, we can take $\gamma \xi=\sigma \xi$.
+\end{thm}
+\begin{proof}
+Put $\epsilon_l=T/2^l$ and $\xi_l=U^l_{\epsilon_l,T}(X)$. For each
+$j$ start a path at $\epsilon_j$ with a subdivision containing
+$\epsilon_1,\ldots,\epsilon_j$, possible since the angles are dyadic
+multiples of $T$. By Lemma~\ref{rotatepath} we can choose it so fine
+that its endpoint $Y^{(j)}$ satisfies
+\[
+ \max\big(\|\xi_l-Y^{(j)}\|_2,\ \|U^l_{T,\epsilon_l}(Y^{(j)})-X\|_2\big)
+ \le c_7(\epsilon_l+\theta^l)+1/j
+\]
+simultaneously for $1\le l\le j$. Comparing any two $\xi_l$ with
+a common endpoint shows that they are Cauchy in $L^2(W^*(B,X))$.
+Taking $l=j$ shows that $Y^{(j)}$ has the same limit $\xi$. The
+endpoints have norm $2$ and the law of $S$ over $B$, hence $\xi$ is
+bounded with that law.
+
+For fixed $l$, let $j\to\infty$ in the reverse estimate. Continuity gives
+\[
+ \|U^l_{T,\epsilon_l}(\xi)-X\|_2\le c_7(\epsilon_l+\theta^l).
+\]
+Since each inverse image belongs to $L^2(W^*(B,\xi))$, this gives
+$X\in W^*(B,\xi)$. Finally $\sigma\gamma$ fixes the auxiliary momenta
+and acts on the conditional equations by taking the input $y$ to
+$\sigma\gamma y$. The velocity and the deterministic flows therefore
+commute with $\sigma\gamma$. This fixes every $\xi_l$ and hence $\xi$,
+as required.
+\end{proof}
+
+\section{The free complex sphere}
+
+We apply Theorem~\ref{transport} to the radial variable. The
+reciprocal term in Proposition~\ref{score} acts more strongly in
+directions which decrease the radius. The following argument keeps
+track of this asymmetry.
+
+\begin{lem}\label{monotone}
+For the normalization of Section~2 let $r_-=1/\|b\|$ and $r_+=\|r\|$.
+The function
+\[
+ K_0(z)=N\Phi_x(z)-(N-1)z^{-1},\qquad r_-\,1\le z\le r_+\,1,
+\]
+admits an extension satisfying all the assumptions on $K$ in
+Theorem~\ref{transport} at $r$ over $W^*(x)$, with $\sigma=1$
+for the simultaneous sign change of the $s_i$.
+\end{lem}
+\begin{proof}
+Put $\lambda=0.417$, $L=1.417$, $c=1-1/N$ and
+$\kappa=r_+/r_-<3$. On the indicated interval set
+$g=b^{1/2}(z-r)b^{1/2}$. By cyclicity
+\[
+ \frac1N\langle K_0(z)-K_0(r),z-r\rangle_2
+ =\langle\Psi(g),g\rangle_2+c\tau(g^2(1+g)^{-1}).
+\]
+Write $g=P-Q$ with $P,Q$ its positive and negative parts.
+Since $1+g\le\kappa 1$, the last term is bounded below by
+$(c/\kappa)\|P\|_2^2+c\|Q\|_2^2$. For $0<t<1$ we have
+\[
+ \begin{split}
+ \langle\Psi(g),g\rangle_2
+ &=t\langle\Psi(P-Q/t),P-Q/t\rangle_2\\
+ &\quad +(1-t)\langle\Psi(P),P\rangle_2
+          +(1-1/t)\langle\Psi(Q),Q\rangle_2\\
+ &\ge -t\lambda\|P\|_2^2-((L+\lambda)/t-L)\|Q\|_2^2 .
+ \end{split}
+\]
+Indeed $\Psi$ preserves positivity and $-\lambda I\le\Psi\le LI$
+by Lemma~\ref{twobounds}. Taking $t=0.772$ gives
+$t\lambda=0.321924<31/96<c/\kappa$ and
+$(L+\lambda)/t-L<0.959<c$. As
+$\|z-r\|_2\le r_+\|g\|_2$, this proves the required estimate on the
+interval, with some constant $m_0>0$.
+
+For arbitrary self-adjoint $z$ cut its spectrum to $[r_-,r_+]$ by
+$w=\min(r_+,\max(r_-,z))$. Take
+\[
+ K(z)=K_0(w)+A(z-w)
+\]
+for a sufficiently large scalar $A$. We have
+$\tau((z-w)(w-r))\ge0$ by the bounds on $r$ and the signs of $z-w$
+on the two complementary spectral projections. If $L_0$ is an
+$L^2$ Lipschitz bound for $K_0$ on the interval, we therefore have
+\[
+ \langle K(z)-K(r),z-r\rangle_2
+ \ge m_0\|w-r\|_2^2-L_0\|w-r\|_2\cdot\|z-w\|_2+A\|z-w\|_2^2.
+\]
+For $A>L_0^2/(4m_0)$ the right side dominates a positive multiple
+of $\|z-r\|_2^2$. For the regularity conditions convolve the scalar
+cutoff with positive smooth compactly supported approximate identities.
+The resulting functions still have range in $[r_-,r_+]$ and Lipschitz
+constant $1$, also in $L^2$ by joint spectral calculus for left and
+right multiplication. Their reciprocals have Lipschitz constant at
+most $r_-^{-2}$. The approximation conditions now follow from Section~4.
+Finally the sign change fixes $r$ and commutes with $\Phi_x$.
+\end{proof}
+
+Why does the radius help with the complex sphere? Write
+$B=W^*(x)$ and let $\gamma$ be the antipodal involution. Its
+fixed algebra $A=W^*(x_i x_j)$ gives the projective space. If we
+adjoin a free semicircular $\xi$ fixed by $\gamma$, then besides
+$A$ and $\xi$ the fixed algebra contains
+\[
+ e\xi e,\qquad e=sgn(x_1),
+\]
+since $e$ changes sign. This gives a second free semicircular. We
+will see that these generators exhaust the fixed algebra. Compressing
+by a projection of trace $1/2$ then allows us to retain just one of
+the two free variables. We write $F$ for the free group factor
+\cite{openAI}.
+
+\begin{thm}\label{complex}
+For $N\ge32$ we have
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})*L(\mathbb Z)\simeq F .
+\]
+Taking fixed points under the antipodal involution on the sphere gives
+\[
+ L^\infty(P^{N-1}_+)*L(\mathbb Z)*L(\mathbb Z)\simeq F .
+\]
+Finally we have
+\[
+ L^\infty(S^{N-1}_{\mathbb C,+})\simeq F .
+\]
+The first isomorphism carries the antipodal involution, extended
+by the identity on $L(\mathbb Z)$, to simultaneous negation of
+$N$ free semicircular generators.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{score} and Lemma~\ref{monotone} we can apply
+Theorem~\ref{transport} with $B=W^*(x)$ and $X=r$. Thus we have $M=W^*(B,\xi)$ for a standard semicircular $\xi$ free from $B$.
+The involution $\gamma(s_i)=-s_i$ fixes $r$ by invariance and negates
+the $x_i$, so that we may take $\gamma \xi=\xi$. Thus
+\[
+ W^*(x)*L(\mathbb Z)\simeq W^*(s_1,\ldots,s_N)\simeq L(F_N)
+\]
+with the asserted action on the semicirculars.
+
+On the Gaussian side we can replace each $s_i$ by a Haar unitary
+generating the same abelian algebra and sent to its negative by $\gamma$.
+Map the positive and negative halves of the semicircular law to opposite
+semicircles equivariantly. Thus $M^\gamma$ is the group algebra of
+the even subgroup of $F_N$, free of rank $2N-1$ by the Schreier formula.
+On the sphere side $e$ is a symmetry by atomlessness \cite{bcz}. Since $A=B^\gamma$,
+we have $B=A+Ae$ and
+\[
+ M^\gamma=W^*(A,\xi,e\xi e)\simeq A*L(\mathbb Z)*L(\mathbb Z).
+\]
+Indeed push the $e$'s to the right in every word, using $eAe=A$.
+An even word has no final $e$. For freeness, expand a reduced centered
+word from the $3$ algebras. Between successive centered letters from
+$W^*(\xi)$ the intervening factors are either centered in $A$, their
+conjugates by $e$, or odd in $B$. They are all centered. Freeness
+of $\xi$ from $B$ gives trace zero. This identifies the second free
+product with $L(F_{2N-1})$.
+
+We now compress to retain just one copy of $L(\mathbb Z)$.
+The connection between compression and free dimension goes back
+to Dykema \cite{dykfree,dyk}. For the compression of a free product
+with a free group factor see Shlyakhtenko \cite{shlyamp} and Dykema
+and Radulescu \cite{dr}. We give the matrix argument here, including
+the case of a single diffuse abelian component. Take matrix units $e_{ij}$
+of size $2$ in the $II_1$ factor $A$ \cite{zoo}. In the corner at
+$f=e_{11}$, each free standard semicircular $\xi$ gives $4$ standard
+semicirculars free from $fAf$. Indeed put $\xi_{ij}=\sqrt2\,e_{1i}\xi e_{j1}$.
+With $\tau_f=2\tau$ on the corner, we have
+\[
+ E_A(\xi_{ij}a \xi_{kl})=\delta_{il}\delta_{jk}\tau_f(a)f
+ \qquad(a\in fAf).
+\]
+The free Wick formula with coefficients in $A$ gives this covariance
+at every innermost pair, with zero covariance between different copies.
+The $2$ diagonal entries and $\sqrt2$ times the real and imaginary parts
+of $\xi_{12}$ give the stated system. Inserting matrix units between
+letters proves generation. Thus the corners of $A*L(\mathbb Z)$ and
+$A*L(F_2)$ are respectively $fAf*L(F_4)$ and $fAf*L(F_8)$.
+
+This is where we use the isomorphism theorem of OpenAI
+\cite{openAI}, see also Shlyakhtenko \cite{shly}. The free groups on
+$2,3,\ldots$ generators give isomorphic von Neumann algebras. In
+particular we can identify $L(F_4)$ with $L(F_8)$, keeping $fAf$
+fixed. Restoring the matrix units gives an isomorphism of the full
+algebras. Thus $A*L(\mathbb Z)$ is itself a free group factor.
+
+Finally $y_i=z x_i$ in the free complexification, with $z$ free Haar.
+The products $y_i^*y_j=x_i x_j$ recover $A$, and the polar unitary
+$ze$ of $y_1$ is Haar free from $B$. Since $y_i=(ze)(e x_i)$ this gives
+$L^\infty(S^{N-1}_{\mathbb C,+})\simeq L(\mathbb Z)*A$ as in
+\cite{zoo} and proves the last assertion.
+\end{proof}
+
+\section{Normalizing the first coordinates}
+
+We now separate the last coordinate $t$ of the real sphere. The row
+obtained by deleting $t$ has sum of squares $1-t^2$. Normalizing
+this shorter row will produce a real sphere with one fewer coordinate.
+We work directly in
+$M=L^\infty(S^{N-1}_{\mathbb R,+})$, with its coordinate row $x$,
+and assume $N\ge64$ throughout Sections~6-8. Write
+$\Pi(h)=\tau(h)1$. Put
+\[
+ C_q h=q^{1/2}h q^{1/2},\qquad
+ \Phi_v(h)=\sum_i v_i h v_i,\qquad \Omega_v=\sum_i v_i\otimes v_i^{opp}.
+\]
+Here $q$ is a positive invertible operator and $C_q$ has no scalar
+factor. The spherical harmonics of degree $k$ are the polynomials
+in $x$ of degree at most $k$ orthogonal to the lower degrees in
+$L^2(M)$. We write $P_k$ for the projection onto this space and
+use the norms
+\[
+ |z|=\sum_k w_k\|P_k z\|_2,\qquad
+ |Z|=\sum_{k,l}w_k w_l\|(P_k\otimes P_l)Z\|_2,\qquad
+ w_0=1,\quad w_k=1.001(k+1)\quad(k\ge1)
+\]
+on the sphere and on its tensor product with the opposite algebra.
+The tensor norm uses the joint Hilbert space norm in each bidegree.
+We reserve the notation $|\cdot|$ for these norms. For maps on harmonic
+series we use the induced norm, and for spatial tensors we indicate
+the operator norm by a subscript when needed.
+
+\begin{lem}\label{harmonicnorm}
+Both norms are submultiplicative and dominate operator norm.
+In the first norm and on $L^2(M*L(F_\infty))$ we have
+$\|\Phi_x-\Pi\|<0.287$. Also $\|\Omega_x\|_{\rm spatial}<0.287$.
+\end{lem}
+\begin{proof}
+We recall the harmonic description from \cite{magic}. Write $V=\mathbb C^N$,
+$\eta=\sum_i e_i\otimes e_i$, and let $f_k$ project $V^{\otimes k}$
+onto the common kernel $H_k$ of all adjacent contractions by $\eta^*$.
+Put $d_k=\dim H_k$, so $d_0=1$, $d_1=N$,
+$d_{k+1}=Nd_k-d_{k-1}$. On $H_j\otimes V$ the defect of the
+projection $f_{j+1}$ satisfies
+\[
+ \|(1-f_{j+1})\xi\|^2
+ =\frac{d_{j-1}}{d_j}\|(1_{j-1}\otimes\eta^*)\xi\|^2,
+ \qquad d_j/d_{j-1}\ge N-1 .
+\]
+Here $1_j$ denotes the identity on $j$ places. To see the coefficient,
+let $A_j$ contract the last $2$ letters on $H_j\otimes V$, with
+values in $H_{j-1}$. Its adjoint inserts $\eta$ and projects the
+first $j$ places onto $H_j$. We have $A_1 A_1^*=N I$. If
+$A_j A_j^*=\alpha_j I$, the projection on $H_j\otimes V$ with
+range $H_{j+1}$ is $I-\alpha_j^{-1}A_j^*A_j$. Inserting this
+in $A_{j+1}A_{j+1}^*$ gives $\alpha_{j+1}=N-\alpha_j^{-1}$.
+Indeed, after insertion of $\eta$, contracting the pair across
+the join transfers the last letter to the new end, an isometry.
+Thus $\alpha_j=d_j/d_{j-1}$, proving the formula. Its reflection
+holds on $V\otimes H_j$.
+
+The $H_k$ carry mutually inequivalent
+irreducible representations $u^{(k)}$ of $O_N^+$. Indeed, compressing
+the noncrossing pairings between two rows by these projections
+leaves only the identity pairing in equal lengths. The map
+\[
+ \xi\to p_\xi=\sum_{i_1,\ldots,i_k}\xi_{i_1\cdots i_k}
+ x_{i_1}\cdots x_{i_k}
+\]
+identifies $H_k$ with the harmonics of degree $k$. Indeed the
+orthogonal complement of $H_k$ is spanned by tensors with an adjacent
+$\eta$, which reduce to lower degrees by the sphere relation.
+For $\xi\in H_k$ the displayed polynomial is a coefficient of
+$u^{(k)}$ with row vector $f_k e_1^{\otimes k}$, hence orthogonal
+to all the lower degrees. By Schur orthogonality
+$\|p_\xi\|_2^2=b_k\|\xi\|^2$, where
+$b_k=\|f_k e_1^{\otimes k}\|^2/d_k$. The numerator is
+positive, since $(e_1+i e_2)^{\otimes k}$ belongs to $H_k$ and has
+inner product one with $e_1^{\otimes k}$. Thus the unitary identification
+uses coefficients of $u^{(k)}$ with a fixed unit row vector
+$f_k e_1^{\otimes k}/\|f_k e_1^{\otimes k}\|$ and multiplier $\sqrt{d_k}$.
+
+We give the product estimate with its constant. For fixed $k,l$
+let $0\le p\le\min(k,l)$ and write $k=r+p$, $l=s+p$, $m=r+s$.
+Let $U_p$ be the invariant tensor of $H_p\otimes H_p$
+obtained by summing an orthonormal basis tensored with its reversed
+conjugate. The intertwiner
+\[
+ W=(f_k\otimes f_l)(1_r\otimes U_p\otimes 1_s)|_{H_m}
+\]
+satisfies
+\[
+ W^*W\ge d_p\left(1-\frac{2}{N(N-2/(N-1))}\right)I.
+\]
+Indeed, assuming $r,p\ge1$, inside $H_r\otimes H_p$ the kernel of the contraction
+$A$ at the join is $H_{r+p}$. We have
+$AA^*\ge (N-2/(N-1))I$ on $H_{r-1}\otimes H_{p-1}$.
+In fact, to apply $A^*$ to a unit vector, insert $\eta$ between
+the blocks, giving squared norm $N$, then project onto $H_r$ and
+$H_p$. Each projection loses at most $1/(N-1)$ in squared norm
+by the defect formula, again by transfer of one letter. These
+projections commute, so their losses can be added. In particular
+the projection onto the orthogonal complement of the kernel of $A$
+within $H_r\otimes H_p$ satisfies
+\[
+ A^*(AA^*)^{-1}A\le\frac{A^*A}{N-2/(N-1)} .
+\]
+Now insert $U_p$ into a unit vector in $H_m$, giving squared norm
+$d_p$. The contraction at either join has squared norm $d_p/N$.
+Indeed the partial trace of $U_p U_p^*$ onto a single end letter
+is a scalar by classical orthogonal invariance and has trace $d_p$.
+Each join therefore costs at most $(d_p/N)/(N-2/(N-1))$ in squared
+norm. Adding the losses proves the estimate, with zero loss at an
+absent join.
+
+By irreducibility $W^*W=\|W\|^2 I$. The isometries $W/\|W\|$ for
+different values of $p$ have orthogonal ranges and exhaust
+$H_k\otimes H_l$, since the dimension recurrence gives
+$\sum_p d_{k+l-2p}=d_k d_l$.
+The adjoint $W^*$ on a product of vectors is a partial contraction
+followed by $f_m$, of norm at most the product of their norms.
+Indeed $U_p$ pairs the last $p$ letters
+of one vector with the first $p$ of the other by an antiunitary
+on $H_p$. View the vectors as Hilbert-Schmidt matrices and bound
+the Hilbert-Schmidt norm of their product by the product of their
+Hilbert-Schmidt norms.
+
+Take harmonics $z,z'$ in degrees $k,l$. In the unitary identification
+above let their unit row vectors be $v_k,v_l$ and their column
+vectors be $\xi,\xi'$, of norms $\|z\|_2,\|z'\|_2$. Their product
+is a coefficient of $u^{(k)}\otimes u^{(l)}$ with multiplier
+$\sqrt{d_kd_l}$. Projecting to the summand $H_m$ amounts to applying
+$W^*/\|W\|$ on both vectors $v_k\otimes v_l$ and $\xi\otimes\xi'$.
+Consequently Schur orthogonality gives
+\[
+ \begin{split}
+ \|P_m(zz')\|_2
+ &=\frac{\sqrt{d_kd_l/d_m}}{\|W\|^2}
+   \|W^*(v_k\otimes v_l)\|\cdot\|W^*(\xi\otimes\xi')\|\\
+ &\le\frac{\sqrt{d_kd_l/d_m}}{\|W\|^2}\|z\|_2\cdot\|z'\|_2
+ \le 1.001\|z\|_2\cdot\|z'\|_2 .
+ \end{split}
+\]
+For the last inequality write $\sigma+\sigma^{-1}=N$, $0<\sigma<1$.
+Then $d_j=\sigma^{-j}(1-\sigma^{2j+2})/(1-\sigma^2)$ and
+$\sqrt{d_kd_l/d_m}/d_p\le(1-\sigma^2)^{-1}$.
+For $N\ge64$ the product of $(1-\sigma^2)^{-1}$ with
+$(1-2/(N(N-2/(N-1))))^{-1}$ is less than $1.001$.
+For a scalar factor we can take constant $1$. For tensors the
+constants multiply. Indeed on a pair of homogeneous bidegrees the
+row vectors are again fixed. The $2$ contractions of the joint
+column tensors are a single partial contraction after permuting
+the legs, with the order reversed on the opposite leg. This gives
+the same Hilbert-Schmidt estimate without having to decompose a
+joint column into simple tensors.
+
+For $k,l\ge1$ the sum of the weighted bounds costs at most
+\[
+ 1.001\sum_{p=0}^{\min(k,l)} w_{k+l-2p}
+ \le 1.001^2 (k+1)(l+1)=w_k w_l.
+\]
+This follows by summing $k+l-2p+1$, and the scalar case is exact.
+Summing on both legs gives the tensor estimate. Since taking the
+adjoint preserves degrees, we have
+$\|(z^*z)^n\|_2^{1/(2n)}\le |z|$. Passing to the limit gives
+operator norm domination, also on the tensor product. The resulting
+maps on the completions are injective, since $L^2$ convergence
+recovers each homogeneous coefficient.
+
+Under the unitary identification, left and right multiplication by
+$x_i$ have the form $X_i+X_i^*$ and $Y_i+Y_i^*$, with
+\[
+ X_i\xi=\sqrt{b_{k+1}/b_k}\,f_{k+1}(e_i\otimes\xi),\qquad
+ Y_i\xi=\sqrt{b_{k+1}/b_k}\,f_{k+1}(\xi\otimes e_i)
+ \qquad(\xi\in H_k).
+\]
+Indeed these are the highest degree terms and the only other possible
+degree is $k-1$. The multipliers are at most $1/\sqrt{N-1}$ since
+$f_{k+1}\le 1\otimes f_k$ and $d_{k+1}/d_k\ge N-1$.
+On $H_k$, $k\ge1$, the doubly raising part of
+$\Phi_x$ has norm at most $\sqrt N/(N-1)$, by inserting
+$\sum_i e_i\otimes\xi\otimes e_i$ and projecting. The lowering part
+is its adjoint. The mixed sum $\sum_i X_iY_i^*$ takes the last
+letter to the first place and projects back onto $H_k$, with
+multiplier $b_k/b_{k-1}$. For $\sum_i X_i^*Y_i$ we have to pair
+$f_{k+1}(e_i\otimes\zeta)$ with $f_{k+1}(\xi\otimes e_i)$ and sum
+over $i$, with multiplier $b_{k+1}/b_k$. Without projections this
+again gives a rotation. Before applying the multiplier the error
+for unit inputs is bounded by $1/(N-1)$ by Cauchy-Schwarz, since
+$\sum_i\|(1-f_{k+1})(e_i\otimes\zeta)\|^2\le1/(N-1)$ by the
+defect formula, and likewise on the right. Thus
+\[
+ \|\Phi_x-\Pi\|\le\frac{2\sqrt N+2+1/(N-1)}{N-1}<0.287 .
+\]
+On $L^2(M)$ use the four degree shifts separately. For the weighted
+norm use $w_{k+2}+w_{k-2}\le2w_k$ with the missing term omitted
+at $k=1$, and $\Phi_x(1)=1$. On separate tensor legs the doubly
+raising and lowering estimates are unchanged, and each mixed sum
+is a compressed transfer of one letter, of norm at most $1/(N-1)$.
+This gives the spatial estimate, hence also the estimate on the
+orthogonal complement of $L^2(M)$ in the free extension, which by
+the reduced word decomposition is a sum of coarse $M$-bimodules.
+\end{proof}
+
+We shall also need the estimates with the last coordinate omitted.
+Write $x=(a,t)$ with $t=x_N$. For $\Phi_a$ all the preceding
+degree estimates hold with the sum restricted to $i<N$. The
+insertion norm now involves $\sqrt{N-1}$, the rotations have a
+coordinate projection on the letter moved, and the defect sums
+can only decrease. Put
+\[
+ \gamma=\frac{2}{\sqrt{N-1}}+\frac{2+1/(N-1)}{N-1}<0.285 .
+\]
+This bounds $\|\Omega_a\|_{\rm spatial}$ and the norm of the
+compression of $\Phi_a$ to centered vectors in $L^2(M)$.
+It also bounds $\|\Phi_a-\Pi\|$ in harmonic norm. Indeed on positive
+degrees the previous weighted calculation includes the lowering term
+from degree $2$ to the scalars, and on constants the error is $-t^2$,
+of norm at most $4.009/N$ since $|t|=2.002/\sqrt N$.
+On $L^2(M)$ the scalar diagonal entry of $\Phi_a$ is $(N-1)/N$
+and its off-diagonal block has norm at most
+$\|t^2\|_2\le2.002/N$. Completing the square gives
+\[
+ \Phi_a\ge-\left(0.285+\frac{4.009}{N(N-1)}\right)I.
+\]
+The spatial estimate extends this inequality to the free extension.
+
+\begin{lem}\label{secondscaling}
+There is a positive invertible $q$ such that
+\[
+ a=C_q y,\qquad \sum_{i<N}y_i^2=1,\qquad
+ G(q)=C_q\Phi_y(q)=1-t^2.
+\]
+Here $y$ denotes a real row with the sphere law on $N-1$ coordinates and
+$W^*(y,t)=M$. We have
+\[
+ |q-1|\le5.31/N,\qquad
+ |\Omega_y|<0.597,\qquad \|\Omega_y\|_{\rm spatial}<0.341 .
+\]
+Moreover $\Phi_y$ is a contraction in harmonic norm and
+$-0.341I\le\Phi_y\le I$ on $L^2$ of the free extension.
+\end{lem}
+\begin{proof}
+Solve $q=\Phi_a(q^{-1})$ by writing $q=1+h$ and iterating
+\[
+ h\ \to\ (I+\Pi)^{-1}
+ \left(-t^2-(\Phi_a-\Pi)h+\Phi_a(h^2(1+h)^{-1})\right).
+\]
+In harmonic norm $(I+\Pi)^{-1}$ halves the constant term and
+preserves the rest. Applied to $t^2$ this gives a bound $3.509/N$,
+since $\tau(t^2)=1/N$. Also $(I+\Pi)^{-1}\Phi_x$ has norm at most
+$1/2$ by Lemma~\ref{harmonicnorm}. Hence
+$\|(I+\Pi)^{-1}\Phi_a\|\le1/2+4.009/N<0.563$.
+The ball $|h|\le5.31/N$ is preserved since
+\[
+ 3.509+0.285(5.31)+0.563(5.31)^2/(64-5.31)<5.31 .
+\]
+As $5.31/N<0.0835$, the Lipschitz constant is bounded by
+$0.285+0.563(0.9165^{-2}-1)<0.4$.
+Starting at $h=0$ gives a self-adjoint fixed point and
+$q=1+h>0$ invertible in $W^*(a)$, since $t^2=1-\sum_{i<N}a_i^2$.
+Under the free orthogonal group on the first $N-1$ letters, each
+iterate is invariant, since $\Phi_a$ preserves invariant elements.
+Thus $y=C_q^{-1}a$ transforms as a row. Its sum of squares is
+$C_q^{-1}\Phi_a(q^{-1})=1$, so the invariant law is the real
+sphere law by the moment argument of Section~2. Conversely the
+sum of squares of $a=C_q y$ gives $G(q)=1-t^2$.
+
+We have $\Phi_y=C_q^{-1}\Phi_a C_q^{-1}$ and
+$\|\Phi_a\|\le1+4.009/N<1.063$ in harmonic norm. Expanding
+the inverse square roots around $1$ gives
+\[
+ \|\Phi_y-\Pi\|\le0.285+1.063(0.9165^{-2}-1)<1 .
+\]
+Since $\Phi_y$ is unital and trace preserving, additivity of scalar
+and centered norms gives contractivity. The two tensor bounds follow
+by multiplying those for $\Omega_a$ by $0.9165^{-2}$, using
+$|\Omega_a|\le4.009/\sqrt N$ by orthogonality in bidegree $(1,1)$.
+The lower bound on $L^2$ follows by congruence from the preceding
+bound on $\Phi_a$, and the upper bound by unitality and trace
+preservation. For generation one can recover $q$ from $G(q)=1-t^2$
+by the contractive iteration in Section~8. This gives $W^*(y,t)=M$,
+since $q$ was constructed in $W^*(a)$.
+\end{proof}
+
+\section{Differentiating the last coordinate}
+
+To vary $t$ keeping the shorter row $y$ fixed we must vary $q$
+as well, since $G(q)=1-t^2$. The resulting vector field on the
+original sphere is tangent. We first prove the integration by
+parts formula needed for such fields.
+
+Write $T_v h=\sum_i(v_i h_i+h_i v_i)$, so $T_x$ is the row of
+derivatives of the sphere relation. In matrices over
+$M\bar\otimes M^{opp}$ put
+\[
+ P=I-T_x^*(T_x T_x^*)^{-1}T_x,\qquad
+ T_xT_x^*=2(I+\Omega_x).
+\]
+The inverse exists by Lemma~\ref{harmonicnorm}. Thus $P$ projects
+onto the kernel of $T_x$, and cyclicity gives $Tr(P)=N-1$, with
+the unnormalized matrix trace convention of Section~3.
+
+A vector of polynomials in formal self-adjoint letters gives a pair
+$(F,J_x F)$ by evaluating the polynomials and their free Jacobian
+at $x$. We also allow limits of such pairs in operator norm for
+the values and spatial norm for the Jacobians. This convention
+keeps track of the chosen expressions. For instance the relation
+$\sum_i x_i^2-1$ gives the pair $(0,T_x)$, whose derivative vanishes
+after multiplication on the right by $P$.
+
+\begin{lem}\label{sphereparts}
+For these pairs we have
+\[
+ Tr((J_x F)P)=(N-1)\sum_i\tau(x_i F_i).
+\]
+If $T_x F=0$ and $T_x J_x F=-T_F$, then $Tr(J_x F)=0$.
+\end{lem}
+\begin{proof}
+By linearity and continuity it suffices for the first formula to take
+\[
+ F_i=\sum_{j_1,\ldots,j_k} c_{i j_1\cdots j_k}
+ x_{j_1}\cdots x_{j_k}.
+\]
+Each side is a linear functional of $c$. We claim that its coefficient
+tensor belongs to the span of the noncrossing pairings of $k+1$
+points in the order $i,j_1,\ldots,j_k$. This is the moment formula
+on the right. For $Tr(J_x F)$ a differentiated letter is paired with
+$i$ by the matrix trace, leaving $2$ arcs on which to apply the
+moment formula separately.
+
+For the other term, cycle the rectangular factors to get
+\[
+ Tr((J_x F)(I-P))=\frac12 Tr\big((1+\Omega_x)^{-1}
+                  T_x (J_x F) T_x^*\big).
+\]
+Expand the inverse in powers of $\Omega_x$. A marked occurrence
+$U x_j V$ in $F_i$ contributes in degree $l$ a multiple of
+\[
+ Tr\big(\Omega_x^l (T_x)_i (U\otimes V^{opp})(T_x)_j\big).
+\]
+Expanding $(T_x)_i=x_i\otimes 1+1\otimes x_i^{opp}$ and similarly
+for $j$, the $4$ terms are
+\[
+ \sum_{a_1,\ldots,a_l}
+ \tau(x_{a_1}\cdots x_{a_l}U')\,\tau(V'x_{a_l}\cdots x_{a_1}),
+\]
+where the complementary arcs $(U',V')$ are
+\[
+ (x_i U x_j,V),\qquad (x_i U,x_j V),\qquad
+ (U x_j,V x_i),\qquad (U,x_j V x_i).
+\]
+In each trace draw a noncrossing pairing on a disc. Glue the
+boundary segments carrying the $l$ common indices. They have opposite
+orders because of the opposite algebra on the second leg. Each path
+then pairs $2$ of the original points, and each closed loop contributes
+a factor $N$ on summing its index. The surviving paths are disjoint
+and the external points retain the original cyclic order. This proves
+the claim term by term, hence for the norm convergent series since
+the span is finite dimensional.
+
+It now suffices to test the identity on the pairing tensors themselves,
+which are real and span the space containing both coefficient tensors.
+For such a $c$, the point $i$ has a partner among the letters in
+$F_i$. All other letters can be removed in adjacent pairs using
+$\sum_j x_j^2=1$, leaving $F_i=x_i$. In the differentiated word
+a derivative hitting a removed pair contributes a multiple on the
+left of $T_x$, which vanishes upon right multiplication by $P$.
+Consequently $(J_x F)P=P$, and both sides equal $N-1$.
+
+Under the tangency hypotheses we have
+$2\sum_i\tau(x_i F_i)=\tau(T_x F)=0$. It remains to compute the
+normal contribution, which now reads
+\[
+ Tr((J_x F)(I-P))=-\frac12 Tr((1+\Omega_x)^{-1}T_F T_x^*).
+\]
+In each power of $\Omega_x$ the terms with $F_i,x_i$ on one leg
+give a scalar times $\sum_i\tau(x_i F_i)$. Indeed the partial trace
+of the power is scalar by successive adjacent contractions. For
+terms on opposite legs, cycle the trace to put $F_i$ first. Its
+coefficient is then of the form
+\[
+ \sum_{a_1,\ldots,a_l}x_{a_1}\cdots x_{a_l}
+ \tau(x_{a_l}\cdots x_{a_1}x_i).
+\]
+As in the pairing test, each noncrossing pairing in this moment
+leaves a single $x_i$ after the other letters are contracted.
+The coefficient is thus a common scalar times $x_i$. Hence the normal
+contribution vanishes as well.
+\end{proof}
+
+We apply the lemma to a variation of the last coordinate. Keeping
+$y$ fixed, put $B=G'(q)$ and
+\[
+ \Lambda(q)=Tr(\log B).
+\]
+In this expression $B$ is a spatial tensor and the logarithm is
+given by its series about the identity. Lemma~\ref{qbounds} below
+justifies the convergence and differentiation of this series.
+The functional is real, since the conjugate-linear automorphism
+$a\otimes b^{opp}\to b^*\otimes(a^*)^{opp}$ fixes $B$ and conjugates
+the trace. We use $D_q\Lambda$ for the gradient against $\tau$, so
+\[
+ \tau((D_q\Lambda)K)=Tr(B^{-1}B'[K]).
+\]
+This follows by cycling the differentiated factors under the trace.
+For solving equations on actual elements, we use $B$ as the
+derivative acting on harmonic series or on $L^2$. The inverses on
+these spaces are obtained separately in the proof.
+
+\begin{lem}\label{angularscore}
+In the preceding realization the conjugate variable of $t$ relative
+to $W^*(y)$ is
+\[
+ J_t=(N-2)t+tZ+Z t,\qquad
+ Z=(B^*)^{-1}\left((N-2)C_q^{-1}(t^2)-D_q\Lambda\right),
+\]
+where $B^*$ acts on $L^2$ by the adjoint of the derivative of $G$.
+\end{lem}
+\begin{proof}
+For a self-adjoint polynomial $H=H(y,t)$, let $K$ solve
+$BK=-T_t H$, where $T_t H=tH+Ht$. Put
+\[
+ V_q h=C'_q[h]y,\qquad F=(V_q K,H).
+\]
+The identity $\sum_{i<N}(C_q y_i)^2=G(q)$ gives $T_a V_q=B$
+by differentiation at fixed $y$. Hence $T_x F=0$. We verify that
+the construction also gives the differentiated tangency identity
+of Lemma~\ref{sphereparts}.
+
+First we choose pairs for $q,y$. Products of pairs obey the product
+rule by continuity, as do the binomial series about $1$ below,
+since the first derivatives of their terms introduce at most a
+linear factor in the degree. Rewrite the iteration in Section~6 as
+\[
+ q'=q-(I+\Pi)^{-1}(q-\Phi_a(q^{-1})).
+\]
+In forming polynomial pairs we take every evaluated trace as a
+scalar coefficient. Thus $(I+\Pi)^{-1}=I-\Pi/2$ acts as the
+identity on the derivative part of a pair. With $J$ denoting
+the Jacobian in $(a,t)$, the step on Jacobians is
+\[
+ Jq'=\left(k\to\sum_{i<N}(k_i q^{-1}a_i+a_i q^{-1} k_i)\right)
+ -\Omega_a(q^{-1}\otimes(q^{-1})^{opp})Jq .
+\]
+The coefficient of $Jq$ has spatial norm less than $0.341$ at
+every step by Lemma~\ref{secondscaling} and its proof. Both this
+coefficient and the first term converge. An affine recursion with
+these properties converges to the fixed point of the limiting
+recursion, by subtracting that point and summing the resulting
+geometric bound. Consequently $q-\Phi_a(q^{-1})$ has pair $(0,0)$.
+So does $\sum_{i<N}y_i^2-1$, since this equals
+$C_q^{-1}(\Phi_a(q^{-1})-q)$. Both $q$ and $y$ have zero derivative
+in the last variable.
+
+Next iterate $K'=K-(I+\Pi)^{-1}(BK+T_t H)$ starting at zero.
+By Lemma~\ref{qbounds}, the harmonic norm of $B-I-\Pi$ is less
+than $0.474$. Thus the linear part $-(I+\Pi)^{-1}(B-I-\Pi)$ is a
+contraction. On Jacobians the coefficient of $JK$ is $I-B$,
+of spatial norm less than $0.463$. All other terms converge by
+the product rule, since $K$ converges in harmonic norm and the pairs
+for the coefficients have already been constructed. The same
+recursion argument gives the pair $(0,0)$ for $BK+T_t H$.
+Since $T_a V_q=B$ is an identity of expressions, $T_x F$ also has
+pair $(0,0)$. Differentiating gives $T_x J_x F=-T_F$, and therefore
+$Tr(J_x F)=0$. In these computations the inverse of $B$ in the
+spatial algebra is used only on Jacobians and in tensor traces.
+
+We compute the first $N-1$ diagonal entries of $J_x F$ together.
+Write $R=J_a q$ and $Y=J_a y$. The differentiated identities
+$a=C_q y$ and $\sum_{i<N}y_i^2=1$ give
+\[
+ I=C_q Y+V_q R,\qquad T_y Y=0,\qquad
+ W=T_y C_q^{-1}V_q=(I+\Omega_y)C_q^{-1}.
+\]
+The last formula is the square root calculation in Section~3.
+Thus $W$ is invertible by Lemma~\ref{secondscaling}, and
+\[
+ R=W^{-1}T_y C_q^{-1},\qquad R V_q=I,\qquad YV_q=0.
+\]
+Use a dot for variation of $q$ along $K$ at fixed $y,t$.
+By symmetry of the second derivative of $C_q$,
+$J_a(V_q K)=\dot C_q Y+\dot V_q R+V_q J_a K$. Substituting for
+$Y$ and cycling as in Proposition~\ref{score} gives
+\[
+ \begin{split}
+ Tr(J_a(V_q K))
+ &=(N-1)\,Tr(\dot C_q C_q^{-1})
+   +Tr(W^{-1}\dot W)+Tr(J_a K\,V_q)\\
+ &=(N-2)\tau(q^{-1}K)+Tr(J_a K\,V_q).
+ \end{split}
+\]
+Indeed $\dot W=-W\dot C_q C_q^{-1}$. To evaluate the last term,
+differentiate $BK=-T_t H$ in $a$ and compose on the right with
+$V_q$. Since $R V_q=I$ and $YV_q=0$, the variation on the right
+side is zero, while the variation of $B$ on the left contributes
+$h\to B'[h]K=B'[K]h$ by symmetry of $G''$. Hence
+\[
+ J_a K\,V_q=-B^{-1}B'[K],\qquad
+ Tr(J_a K\,V_q)=-\tau((D_q\Lambda)K).
+\]
+The remaining diagonal entry of $J_x F$ is $\partial_t H$ at
+fixed $y$. Using $Tr(J_x F)=0$ we obtain
+\[
+ Tr(\partial_t H)=-\tau\big(((N-2)q^{-1}-D_q\Lambda)K\big).
+\]
+
+On $L^2$, the bound $\|I-B/2\|_{2\to2}<1$ from Lemma~\ref{qbounds}
+gives invertibility of $B$ and its adjoint. This inverse gives the
+same solution $K$ by uniqueness. Since $\Phi_y$ is self-adjoint,
+differentiating $\tau(G(q))=\tau(q\Phi_y(q))$ gives $B^*1=2\Phi_y(q)$.
+Also $q^{-1}-\Phi_y(q)=C_q^{-1}(t^2)$ by the defining relation for
+$G(q)$. Thus
+\[
+ (B^*)^{-1}\big((N-2)q^{-1}-D_q\Lambda\big)=\frac{N-2}{2}\,1+Z .
+\]
+Substituting $BK=-tH-Ht$ and cycling gives
+$Tr(\partial_t H)=\tau(((N-2)t+tZ+Z t)H)$. Linearity and bounded
+strong approximation in the coefficient algebra give the claimed
+conjugate variable.
+\end{proof}
+
+As a check, replace the tensor derivatives by ordinary derivatives in
+the scalar calculation. Then $G(q)=q^2=1-t^2$,
+$B=2q$ and $D_q\Lambda=1/q$. The expression for $J_t$ becomes
+$(N-3)t/(1-t^2)$, the negative logarithmic derivative of the
+classical latitude density proportional to $(1-t^2)^{(N-3)/2}$.
+
+\section{The real and projective spheres}
+
+We next give all the bounds required for implicit differentiation and
+for the uniform approximations of $J_t$. They also justify the
+constructions used in Lemmas~\ref{secondscaling} and \ref{angularscore}.
+
+\begin{lem}\label{qbounds}
+Put $c=0.479$. On $\|q-1\|\le0.0835$ we have
+\[
+ \|B-I\|_{\rm spatial}<0.463,\qquad
+ \|I-B/2\|_{2\to2}\le1-c/2 .
+\]
+The gradient $D_q\Lambda$ has operator norm at most $5.08$ and $L^2$
+Lipschitz constant $13.8$. At the actual input
+\[
+ |B-I|<0.638,\quad
+ \max(\|B-I-\Pi\|,\|B^*-I-\Pi\|)<0.474,\quad |D_q\Lambda|<5.08 ,
+\]
+where the map norms in this line are for the harmonic norm.
+\end{lem}
+\begin{proof}
+The majorant series for the square root at $1$
+is $2-\sqrt{1-u}$ for $u=\|q-1\|$. Applying the product rule to
+its square at $u=0.0835$ bounds $C_q$ and its first $3$ derivatives
+by $1.088,1.09,1.141,1.87$, respectively. Use the identities
+\[
+ G(q)=q+C_q\Phi_y(q-1),\qquad B=I+C_q\Phi_y+J,\qquad
+ J[h]=C_q'[h]\Phi_y(q-1).
+\]
+The map $\Phi_y$ is a contraction in operator norm and in $L^2$,
+being unital, trace preserving and completely positive. It is also
+a contraction in harmonic norm by Lemma~\ref{secondscaling}.
+The bounds for $J$ and $C_q-I$ are $1.09(0.0835)$ and $0.088$
+in the indicated norms, including their adjoints as maps. Thus
+\[
+ \|B-I\|_{\rm spatial}\le1.088(0.341)+1.09(0.0835)<0.463 .
+\]
+On $L^2$ the left and right multiplications by $q^{1/2}$ are
+commuting positive operators. Their product $C_q$ has spectrum in
+$[1-0.0835,1+0.0835]$, so $\|I-C_q\|_{2\to2}\le0.0835$.
+Using the lower bound on $\Phi_y$ in Lemma~\ref{secondscaling} gives
+\[
+ \begin{split}
+ \|2I-B\|_{2\to2}
+ &\le\|I-\Phi_y\|_{2\to2}+\|(I-C_q)\Phi_y\|_{2\to2}+\|J\|_{2\to2}\\
+ &\le1.341+0.0835+1.09(0.0835)=1.515515<1.521=2-c .
+ \end{split}
+\]
+At the actual input $C_q\Phi_y=\Phi_a C_q^{-1}$, so
+\[
+ \begin{split}
+ |B-I|&\le4.009/(0.9165\sqrt N)+1.09(0.0835)<0.638,\\
+ \|B-I-\Pi\|&\le0.285+1.063(0.9165^{-1}-1)+1.09(0.0835)<0.474 .
+ \end{split}
+\]
+The latter bound is unchanged on reversing the order for the adjoint.
+
+The bound on $G''$ with one $L^2$ direction is
+$2(1.09)+0.0835(1.141)<2.28$, also for the variation of $B^*$
+applied to an operator norm bounded input of norm one. Indeed
+the adjoint reverses multiplication factors and uses $\Phi_y^*=\Phi_y$.
+With one direction left open as a spatial tensor, the bounds on $G''$
+and $G'''$ are respectively
+\[
+ 1.09(1+0.341)+0.0835(1.141)<1.56,\qquad
+ 1.141(2+0.341)+0.0835(1.87)<2.83 .
+\]
+The open direction occurs either in a multiplication or through
+$\Omega_y$, giving the factor $0.341$ in the latter case. At the
+actual input the harmonic tensor bound for $G''$ is
+$1.09(1+0.597)+0.0835(1.141)<1.837$.
+
+To compute $D_q\Lambda$ use $Tr B^{-1} B'[h]$. Each occurrence of $h$
+is on a single leg, possibly through $\Phi_y$. Rotate to that leg
+and take the partial trace, then apply $\Phi_y$ when required.
+These operations are contractions in the indicated norms. Thus
+$|D_q\Lambda|<1.837/0.362<5.08$ at the actual input, with operator
+norm bound $1.56/0.537$ throughout. Differencing one factor at a
+time gives the $L^2$ Lipschitz bound
+\[
+ \frac{2.83}{0.537}+\frac{1.56^2}{0.537^2}<13.8 .
+\]
+Indeed the new direction is measured in $L^2$ on a single leg,
+and the derivative of the inverse gives the second term. More explicitly,
+the new direction is bounded in the tensor $L^2$ norm by its $L^2$
+norm on the single leg. Multiplication by the other factors costs
+their spatial norms, and partial trace has $L^2$ norm one.
+All the series converge absolutely with the indicated derivatives.
+\end{proof}
+
+We apply Theorem~\ref{transport} to the last coordinate. To obtain
+the required lower bound we will use the monotonicity of the scalar
+cutoffs in the iteration for $Z$.
+
+\begin{thm}\label{realconclusion}
+For $N\ge64$ we have
+\[
+ \begin{split}
+ L^\infty(S^{N-1}_{\mathbb R,+})&\simeq L(F_{N-1}),\\
+ L^\infty(P^{N-1}_+)&\simeq L(F_{2N-3}),\\
+ L^\infty(S^{N-1}_{\mathbb C,+})&\simeq L(F_{2N-2}).
+ \end{split}
+\]
+The first identification carries the antipodal involution to the
+simultaneous sign change of $N-1$ standard semicirculars.
+\end{thm}
+\begin{proof}
+We first bound $Z$ at the actual input.
+Since $G(q)=1-t^2$, with $a_0=q^{1/2}$ we obtain
+\[
+ \begin{split}
+ B C_q&=I+\Phi_a-T,\\
+ T[h]&=a_0'[C_q h]a_0^{-1}t^2+t^2a_0^{-1}a_0'[C_q h] .
+ \end{split}
+\]
+Indeed $a_0'[C_q h]a_0^{-1}+a_0^{-1}a_0'[C_q h]=h$ by differentiation
+of $a_0^2=q$. The harmonic norm bounds for $T$ and $T^*$ are at most
+$1.088(4.009)/(0.9165 N)<0.075$ by the square root series.
+Multiplying the equation for $Z$ in Lemma~\ref{angularscore} by
+$C_q$ gives
+\[
+ (I+\Phi_a-T^*)Z= (N-2)t^2-C_q D_q\Lambda .
+\]
+Apply $(I+\Pi)^{-1}$ as in Section~6. The bound on $\Phi_a-\Pi$
+and Lemma~\ref{qbounds} give
+\[
+ |Z|\le\frac{4.009+1.088(5.08)}{1-0.285-0.075}<14.91.
+\]
+
+Use smooth cutoffs with derivative
+between $0$ and $1$, equal to the identity on the required interval
+and constant on each tail. We can keep the range within any prescribed
+larger open interval by cutting off the derivative. For any such
+function $\varphi$, joint spectral calculus for left and right
+multiplication gives
+\[
+ \langle\varphi(u)-\varphi(v),u-v\rangle_2
+ \ge\|\varphi(u)-\varphi(v)\|_2^2 .
+\]
+In particular these cutoffs have $L^2$ Lipschitz constant one.
+
+Now allow any self-adjoint $t$ of norm at most $2.01/\sqrt N$.
+Take a cutoff fixing $|q-1|\le5.31/N$ in the scalar variable with
+range within $5.34/N$ of $1$. Iterate from $1$ the map
+\[
+ q\ \to\ {\rm cutoff}\left(q-\frac12(G(q)-1+t^2)\right).
+\]
+By Lemma~\ref{qbounds} this contracts in $L^2$ by $1-c/2$.
+The convergence is uniform on the indicated inputs, and the actual
+$q$ is recovered by uniqueness. This proves the generation assertion
+in Lemma~\ref{secondscaling}. The input Lipschitz constant of every
+iterate and the limit is at most $4.02/(c\sqrt N)$.
+
+Put $H_t=(N-2)C_q^{-1}(t^2)-D_q\Lambda$. Use a cutoff $\varphi$ fixing
+$[-14.91,14.91]$ with range in $[-15,15]$ and iterate from zero
+\[
+ Z\ \to\ \varphi\left(Z-\frac12(B^*Z-H_t)\right).
+\]
+This contracts by $1-c/2$ as well, and again fixes the actual
+solution. For $2$ inputs write $\Delta$ for the first value minus
+the second. We have
+\[
+ \|\Delta H_t-(\Delta B^*)Z_2-(N-2)\Delta(t^2)\|_2
+ \le 7.3\sqrt N\,\|\Delta t\|_2 .
+\]
+Indeed after division by $\sqrt N$ the Lipschitz bound is at most
+\[
+ \frac{4.02(0.0835)}{0.9165}
+ +\frac{4.02}{64c}\left(\frac{4.05}{0.9165^2}+13.8+2.28(15)\right)<7.3 .
+\]
+The first term comes from $(C_q^{-1}-I)\Delta(t^2)$.
+The others come from varying $q$ in the inverse square roots,
+the gradient and $B^*Z_2$, respectively. These estimates also
+hold for finite iterates of $q$ and any $\|Z_2\|\le15$. In particular
+the approximations to $Z$ have a common input Lipschitz bound
+$(4.02+7.3)\sqrt N/c$. Iterating first for $q$ and then for $Z$
+gives uniform $L^2$ convergence by the same contraction estimates.
+
+At the fixed points the cutoff inequality yields
+\[
+ \langle\Delta Z,\Delta H_t-(\Delta B^*)Z_2\rangle_2
+ \ge\langle\Delta Z,B_1^*\Delta Z\rangle_2\ge c\|\Delta Z\|_2^2 .
+\]
+Thus completing the square gives
+\[
+ \begin{split}
+ \langle\Delta(tZ+Z t),\Delta t\rangle_2
+ &=\tau((Z_1+Z_2)(\Delta t)^2)+\langle\Delta Z,\Delta(t^2)\rangle_2\\
+ &\ge-\left(30+\frac{7.3^2 N}{4c(N-2)}\right)\|\Delta t\|_2^2 .
+ \end{split}
+\]
+The loss is at most $30+7.3^2\cdot64/(4c\cdot62)<59$ for $N\ge64$.
+Since $N-2\ge62$, the map
+$K_0(t)=(N-2)t+tZ+Z t$ has the required lower bound on this interval.
+
+For an arbitrary input $z$ take $t$ to be an odd cutoff of $z$
+fixing $[-2.002/\sqrt N,2.002/\sqrt N]$ with range within
+$[-2.01/\sqrt N,2.01/\sqrt N]$. This fixes the actual last
+coordinate by Section~6. Extend by $K(z)=K_0(t)+A(z-t)$ as in
+Lemma~\ref{monotone}. The cutoff inequality gives
+$\langle\Delta t,\Delta(z-t)\rangle_2\ge0$, so a sufficiently large
+$A$ works. Each finite approximation is smooth and admits approximation
+on operator norm balls with its first derivative by trace polynomials
+over $W^*(y)$. Indeed the square root and inverse series converge on
+the cutoff ranges. In the gradient one truncates the absolutely
+convergent tensor series and takes partial traces. For the smooth
+cutoffs use Fourier approximation as in Section~4.
+
+Under simultaneous negation of $y,t$, the functions $q,Z$ are even
+and $K$ is odd. Theorem~\ref{transport} with $\sigma=-1$ therefore
+gives an odd semicircular free from $W^*(y)$.
+In its abelian algebra choose an odd Haar generator by identifying
+the two halves of its law with opposite semicircles. The first coordinate $y_1$ has no atom at zero \cite{bcz}.
+Multiplying the Haar unitary on the left by $sgn(y_1)$ gives an even Haar generator free from
+$W^*(y)$ and generating the same extension. We have therefore proved
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})
+ \simeq L^\infty(S^{N-2}_{\mathbb R,+})*L(\mathbb Z)
+\]
+with the antipodal involution on the first component and the identity
+on the second. We use only the first isomorphism of Theorem~\ref{complex}
+in dimension $N-1\ge63$, for which the hand estimate of Section~2
+suffices. The resulting algebra is $L(F_{N-1})$ and the involution
+becomes simultaneous negation of $N-1$ semicirculars,
+equivalently of free Haar generators. Its fixed algebra is the group
+algebra of the even subgroup of $F_{N-1}$, of rank $2N-3$.
+The complex assertion follows by adjoining a free Haar unitary
+as in \cite{zoo}. This gives all three ranks without identifying
+free group factors of different ranks.
+\end{proof}
+
+\section{Free entropy dimension}
+
+We use the microstates approach to free entropy developed by
+Voiculescu \cite{ventropy,voiculescu,vthree}. The idea is to count
+how many matrices of size $k$ are needed to approximate the given
+moments, with the dimension $k^2$ of the self-adjoint matrices
+as unit. For a complex family we take real and imaginary parts.
+
+Write
+$\mathcal K_\epsilon(X)$ for the infimum over moment orders and
+positive tolerances of the upper limit as matrix size $k\to\infty$
+of $k^{-2}\log K_\epsilon$ of the microstate sets. We use a fixed
+operator norm cutoff larger than the norms, normalized matrix $L^2$
+distance in each coordinate and the Euclidean sum over coordinates.
+Here $K_\epsilon$ counts covering balls. By Jung's formula \cite{pack},
+\[
+ \delta_0(X)=\limsup_{\epsilon\downarrow0}
+ \frac{\mathcal K_\epsilon(X)}{|\log\epsilon|}.
+\]
+Packing numbers give the same answer, since a maximal separated set
+is a net and a ball of half the separation contains at most one point.
+
+For orientation, Jung \cite{junghyp} obtained dimension one for
+generators of diffuse hyperfinite algebras. Packing estimates also
+enter the computation for $DT$-operators by Dykema, Jung and
+Shlyakhtenko \cite{djs}. For lower bounds via free stochastic
+equations see Shlyakhtenko \cite{shlylower}. Here we will obtain
+one dimension by conjugation and a second one by left multiplication.
+
+\begin{thm}\label{unitary}
+For every $N\ge2$ and the fundamental matrix $v$ of $U_N^+$,
+\[
+ \delta_0((v_{ij})_{ij})=2.
+\]
+Here all $N^2$ entries are taken together.
+\end{thm}
+\begin{proof}
+For the upper bound and the expectation of equality see Brannan,
+Elzinga, Harris and Yamashita \cite{behy}. For the lower bound write $v_{ij}=w b_{ij}$ with
+$b_{ij}=sgn(u_{11})u_{ij}$, $u$ the free orthogonal matrix, and $w$
+a free Haar unitary free from $b$ \cite{zoo}. The real and imaginary
+parts of $b$ have matricial microstates since $L^\infty(O_N^+)$ embeds
+in a tracial matrix ultraproduct by Chirvasitu \cite{chir}. We use
+\[
+ b_{11}^* b_{11}=u_{11}^2,\qquad
+ \sum_{ij} b_{ij}b_{ij}^*=N1.
+\]
+The first element has diffuse law by \cite{bcz}.
+
+Choose bounded models $B^{(k)}$ converging in moments to $b$ along
+a sequence of sizes. We can arrange the second equality exactly.
+View $B/\sqrt N$ as one block row and replace it by a coisometry
+using singular value decomposition. This changes each entry by $o(1)$ in
+$L^2$ since $BB^*/N\to1$ in $L^2$. The new entries have bounded
+norms, so this preserves moment convergence. Put $D_k=B_{11}^*B_{11}$.
+For any simultaneous conjugate $B'=V B V^*$, Haar unitaries $W$ giving
+$W B'$ in any prescribed microstate neighborhood of $v$ have measure
+at least $1/2$ for all sufficiently large $k$. This is asymptotic
+freeness in the sense of Voiculescu \cite{vmatrix,vstrong}, uniform
+here by conjugation invariance. Use a
+cutoff above $\sqrt N$.
+
+We record why conjugating $D_k$ supplies one full dimension along
+this very sequence of sizes. For any fixed integer $l\ge2$ divide the
+limiting diffuse law into $l$ successive intervals of equal mass.
+Shrink the intervals to disjoint compact sets separated by a gap
+$g_l>0$, discarding total mass less than $1/l$. Take interval endpoints
+of measure zero. In an eigenbasis of $D_k$ the dimension of the real
+space of Hermitian matrices $H$ supported between distinct retained
+blocks is
+\[
+ d_k=\Big(\sum_j n_j\Big)^2-\sum_j n_j^2,\qquad
+ \liminf_k d_k/k^2\ge(1-1/l)^2-1/l ,
+\]
+where $n_j$ count the retained eigenvalues. On this space
+$\|[H,D_k]\|_2\ge g_l\|H\|_2$.
+On a fixed sufficiently small operator norm ball of radius $c_l$
+the map $H\to e^{iH}D_k e^{-iH}$ is bounded below in distance
+by $(g_l/2)\|H-H'\|_2$. Indeed, after subtracting the linear term
+the Lipschitz bound is $O(c_l\|D_k\|)$ by the exponential series.
+
+For clarity, this operator norm ball contains an $\epsilon$-packing
+in normalized $L^2$ of size at least $(c'_l/\epsilon)^{d_k}$
+for large fixed $l$ and small $\epsilon$. Project a standard GUE onto
+the indicated blocks. Its operator norm is at most twice that of the
+original matrix, by compression and subtraction of the block diagonal,
+and is bounded with probability at least $1/2$ uniformly for large $k$.
+After scaling into the given radius with that probability, the law is
+an isotropic Gaussian in dimension $d_k$ with coordinate standard
+deviation a constant times $1/k$ in normalized $L^2$. The density
+bound times the volume of an $\epsilon$-ball is at most
+$(C_l\epsilon)^{d_k}$ since $d_k$ is comparable to $k^2$.
+A maximal packing covers the ball. This proves the required count.
+
+Unitaries in a set of Haar measure at least $1/2$ likewise supply
+at least $(c/\epsilon)^{k^2}$ separated choices. In fact the same
+Gaussian estimate on the full Hermitian space and the exponential
+map near zero first give a packing of the whole group. By translation
+invariance the disjoint half-radius balls have equal Haar mass, so the
+same estimate up to absolute constants holds in any set of half measure.
+
+Choose $V$ from the orbit packing, then the admissible $W$ separately
+for each $V$. Different orbit centers remain separated since the
+Lipschitz map $X\to X_{11}^* X_{11}$ recovers $V D_k V^*$.
+At the same center the distance is exactly $\sqrt N\|W-W'\|_2$ by
+the block row identity. The two packing counts therefore multiply,
+with constants independent of the requested moment conditions.
+Taking the limits gives at least $1+(1-1/l)^2-1/l$ and letting
+$l\to\infty$ finishes the proof.
+\end{proof}
+
+For the real and complex sphere coordinates the corresponding upper bounds are
+\[
+ \delta_0(x)\le N-1,\qquad \delta_0(y)\le2N-2 .
+\]
+The first is in \cite{zoo}. For the second let $J$ be the derivative in
+real and imaginary coordinates of the two relations
+$\sum_i y_i^*y_i=\sum_i y_i y_i^*=1$. Then
+\[
+ JJ^*=4\begin{pmatrix}1&K\\K^*&1\end{pmatrix},\qquad
+ K=\sum_i y_i^*\otimes y_i^{opp}
+   =T(z^*\otimes z^{opp}),\qquad T=\sum_i x_i\otimes x_i^{opp}.
+\]
+Indeed the two formal columns per letter, for $y_i,y_i^*$, are
+$(y_i^*\otimes1,1\otimes(y_i^*)^{opp})^t$ and
+$(1\otimes y_i^{opp},y_i\otimes1)^t$. Passing to real and imaginary
+parts multiplies the product by two. Diagonal unitary conjugation
+and a scalar rotation give the blocks $4(1\pm T)$. Both are injective
+and of determinant class since
+\[
+ 1\pm T=\frac12\sum_i(x_i\otimes1\pm1\otimes x_i^{opp})^2
+ \ \ge\ \frac12(x_1\otimes1\pm1\otimes x_1^{opp})^2 .
+\]
+The logarithm on the right is integrable by the bounded coordinate
+density \cite{bcz}. Apply logarithmic monotonicity with a positive
+regularization and then the rank bound
+of Jung and Brannan-Vergnioux \cite{bv,rank}.
+
+For $N\ge32$ the matching lower bounds already follow from the
+bounded scaling. The $N$ semicirculars are products $s_i=A x_i A$
+with $A=N^{1/4}r^{1/2}$ in their algebra. The complex version is
+\[
+ c_i=z s_i=(z A z^*)y_i A .
+\]
+The $c_i$ form a free circular system. Indeed apply the semicircular
+Wick rule over $W^*(z)$ to a word in $zs_i,s_i z^*$. At an innermost
+pair equal orientations give a factor $\tau(z^{\pm1})=0$ and opposite
+orientations give $\delta_{ij}1$ after including the outside phases
+of that pair. This leaves precisely the circular Wick rule.
+Both multipliers lie in $W^*(c)$ by evenness of $A$, since
+$c_i^*c_j=s_i s_j$ and $c_i c_j^*=z s_i s_j z^*$.
+Thus covering the sphere coordinates and one or two bounded self-adjoint
+multipliers covers arbitrarily good models of the Gaussian family,
+at a constant multiple of the scale. This costs one or two dimensions.
+In the next $2$ sections we give the estimates needed when no common
+operator norm bound on the multipliers is available.
+
+\section{Regularization and spectral bounds}\label{smalln}
+
+We now remove the bounded scaling hypothesis from the entropy argument.
+Let $s_1,\ldots,s_N$ be standard free semicircular variables, and put
+$M=W^*(s_1,\ldots,s_N)$. We use $\|b\|_2^2=\tau(b^*b)$, with the
+normalized trace also for matrices. Our first estimate concerns
+rectangular corners of Gaussian matrices. For background on the
+probabilistic estimates used with such models see Guionnet \cite{guionnet}.
+
+\begin{lem}\label{flagexpansion}
+Let $N\ge3$, $a=11/10$ and $t_0=1/(1+a)$. There is a constant
+$c\in(0,1)$ such that for any projections $p_1\le p_2$ in $M$ with
+$\tau(p_1)=t\le t_0$ and $\tau(p_2)=1-at$ we have
+\[
+ \sum_i\|p_2 s_i p_1\|_2^2\ge ct.
+\]
+The constant depends only on $N$.
+\end{lem}
+\begin{proof}
+Let $S_i$ be independent GUE matrices of size $k$. Their individual density is proportional to $\exp(-k\,Tr(S_i^2)/2)$, with $Tr$
+unnormalized. Fix $p_1\le p_2$ of ranks $l,k-j$ and put $t=l/k$,
+$b=j/k$, with $l\ge1$, $b\le at$ and $b+t\le1$. For the moment
+also assume $t\le t_0$. By unitary invariance we may take the
+projections diagonal. For each matrix the corner $p_2S_i p_1$ uses a
+Hermitian $l$ by $l$ block and a rectangular $(k-j-l)$ by $l$ block.
+Thus $2k^2\sum_i\|p_2 S_i p_1\|_2^2$ dominates a chi-square variable
+of $r k^2$ degrees of freedom, where
+\[
+ r=N\big[t^2+2(1-b-t)t\big].
+\]
+Indeed the Hermitian block has weight $2$ and the rectangular block
+weight $1$ in this comparison. Since $r\ge t$, the probability
+that the sum of squares is below $u^2t$ is at most $(Cu)^{r k^2}$,
+by the Gaussian density bound on a Euclidean ball.
+
+The pairs $(p_1,1-p_2)$ admit operator norm $u$-nets of size at most
+$(C/u)^{d k^2}$, where
+\[
+ d=2\big[t(1-t)+b(1-t-b)\big].
+\]
+To see this, fix a rank $l$ projection $p_0$. Every projection of
+that rank is $U p_0 U^*$ with $U=e^{iH}$, where $H$ is Hermitian,
+off diagonal for $p_0$, and $\|H\|\le\pi/2$. This follows by the
+singular value decomposition of the projection of one subspace onto
+the other, rotating in the resulting principal planes. The parameter
+ball has real dimension $2l(k-l)$. The same construction for a rank
+$j$ projection in $1-p_0$ uses $2j(k-l-j)$ parameters. Conjugate
+the resulting pair by the first unitary. The maps are uniformly
+Lipschitz in operator norm by the exponential difference formula,
+so the ordinary volume estimate in each normed space proves the bound.
+
+For $N\ge3$ the difference satisfies
+\[
+ r-d\ge 4t-t^2-4bt-2b+2b^2
+       \ge 1.8t-2.98t^2\ge t/3.
+\]
+The middle inequality uses that the preceding expression decreases
+in $b$ for $0\le b\le at$. On $\max_i\|S_i\|\le 3$, moving the
+pair by $u$ changes the square root of the sum by at most
+$C(N) u\sqrt t$. Indeed the term from changing $p_2$ acts on $p_1$, and
+the difference of the two projections of rank $l$ has rank at most $2l$.
+The union bound over the net, with $u$ a sufficiently small fixed
+constant depending on $N$, now bounds the probability of failure
+of the desired estimate on this event by $\exp(-t k^2)$ for each
+pair of ranks. Here both $d$ and $r$ are at most $C(N) t$.
+Summing over the ranks gives at most $k^2 e^{-k}$.
+
+By the Gaussian matrix limit of Voiculescu \cite{vmatrix}, see
+also Mingo and Speicher \cite{voi}, we can therefore choose uniformly
+bounded matrix models converging in moments to $s$, satisfying
+all the indicated estimates. They embed $M$ trace preservingly
+in the tracial matrix ultraproduct. Lift $p_1$ and $1-p_2$ to orthogonal
+projections there, using spectral cutoffs first for $p_1$ and then
+in its complement. Writing $[\,\cdot\,]$ for the integer part,
+adjust their ranks to $l=[tk]$ and $j=[al]$, respectively. These changes
+cost $o(1)$ in $L^2$ along the ultrafilter. The matrix estimate
+passes to the limit.
+\end{proof}
+
+The estimate for nested projections will control the two tails of
+the logarithm of the normalizing operator simultaneously.
+
+\begin{prop}\label{regularizedscale}
+For $N\ge3$ and $0<\lambda\le1$ there is a positive invertible
+$B=B_\lambda\in C^*(s_i s_j\mid i,j\le N)$ such that
+\[
+ B^{-1}=\lambda 1+\sum_i s_i B s_i,\qquad
+ \sup_{0<\lambda\le1}\tau(|\log B_\lambda|)<\infty.
+\]
+As $\lambda\downarrow0$, the variables $X_i=B^{1/2}s_i B^{1/2}$
+converge in moments to the real sphere coordinates $x_i$.
+\end{prop}
+\begin{proof}
+Put $\Phi(b)=\sum_i s_i b s_i$. The map
+$T(b)=(\lambda 1+\Phi(b))^{-1}$ preserves the interval
+$[m1,\lambda^{-1}1]$ for $m=(\lambda+\lambda^{-1}\|\Phi\|)^{-1}$.
+On this interval use the metric given by the least $\alpha\ge0$ with
+$e^{-\alpha}b\le b'\le e^\alpha b$. It is complete since on this interval
+its Cauchy sequences are exactly the norm Cauchy sequences.
+Inversion preserves the metric. Put
+$\rho=\lambda^{-1}\|\Phi\|/(\lambda+\lambda^{-1}\|\Phi\|)<1$.
+Then
+\[
+ \lambda 1+\Phi(b')\le
+ (1+\rho(e^\alpha-1))(\lambda 1+\Phi(b)),
+\]
+and the reverse comparison holds on interchanging the inputs.
+The ratio $\log(1+\rho(e^\alpha-1))/\alpha$ has supremum strictly less than
+$1$ on the bounded distance interval, by continuity at $0$. Thus
+iteration from $1$ converges in norm to $B$. Each iterate is even
+and invariant under $O_N^+$, since $\Phi$ preserves invariant
+elements by orthogonality and the free semicircular law is invariant
+by the noncrossing Wick formula. In particular $X$ has invariant law.
+
+Write $H=\log B$. By the fixed point equation
+\[
+ K=\sum_i X_i^2=1-\lambda B\le1.
+\]
+The following scalar function is convex,
+\[
+ f(v)=\sum_i\tau(s_i e^{vH}s_i e^{vH})+2\lambda\tau(e^{vH})
+       -2v\tau(H).
+\]
+Indeed the first summands are integrals of $e^{v(u+w)}$ against
+the joint spectral measures of left and right multiplication by
+$H$ at $s_i$. We have $f'(1)=2\tau(H(K+\lambda B-1))=0$.
+Hence $-2\tau(H)\le f(1)\le f(0)=N+2\lambda$.
+
+Let $h$ denote the decreasing rearrangement of $H$ on $(0,1)$.
+For $0<t<t_0$ choose nested upper spectral cuts $p_1\le p_2$ of
+traces $t,1-at$, splitting eigenprojections when needed. This is
+possible in the diffuse factor $M$. On these cuts $B$ is bounded
+below by $e^{h(t)}$ and $e^{h(1-at)}$, respectively, for almost
+every $t$. Lemma~\ref{flagexpansion} gives
+\[
+ t\ge\tau(p_1K)\ge\sum_i\|p_2 X_i p_1\|_2^2
+   \ge e^{h(t)+h(1-at)}ct .
+\]
+Put $\beta=\log(1/c)$. Since $h(1-at)\le h(t)$, we obtain
+\[
+ h(t)+a h(1-at)\le a\beta-(a-1)\max(h(t),0).
+\]
+The integral of the left hand side from $0$ to $t_0$ is
+$\tau(H)$. Its lower bound therefore bounds the integral of the
+positive part of $h$ on $(0,t_0)$ from above, and by monotonicity
+on all of $(0,1)$. The same lower bound on $\tau(H)$ now gives
+the assertion about $\tau(|H|)$.
+
+In particular $\lambda B$ tends to zero in measure, hence in
+$L^2$ since it is a contraction. Any limiting law of the contractions
+$X_i$ is invariant and satisfies the sphere relation. The uniqueness
+of the invariant state gives the claimed convergence.
+\end{proof}
+
+\section{Sphere entropy and embeddings}
+
+We return to the canonical rows $x,y$ of the free orthogonal and
+unitary matrices. The multipliers from Section~10 are bounded at
+each fixed regularization parameter.
+
+\begin{thm}\label{alldimensions}
+For every $N\ge3$ the canonical rows of the two free spheres
+satisfy
+\[
+ \delta_0(x_1,\ldots,x_N)=N-1,\qquad
+ \delta_0(y_1,\ldots,y_N)=2N-2 .
+\]
+In each case this attains the upper bound given by the sphere relations.
+\end{thm}
+\begin{proof}
+We detail how to use the preceding estimate in the microstate
+covering argument. Write $A=B^{-1/2}$, so $s_i=A X_i A$. In the
+complex case take a free Haar unitary $z$ free from $s$ and put
+\[
+ c_i=z s_i,\qquad Y_i=z X_i,\qquad
+ c_i=(z A z^*)Y_i A.
+\]
+As in the bounded case, the $c_i$ form a free circular system,
+and $Y$ converges in moments to $y$ by free complexification.
+The two multipliers belong to $W^*(c)$ since
+$c_i^*c_j=s_i s_j$ and $c_i c_j^*=z s_i s_j z^*$.
+Thus in either case the whole factorization lives in the algebra
+of the original family $g=s$ or $c$. Denote the limiting sphere row
+by $w=x$ or $y$ and the number of self-adjoint multipliers by $m=1$
+or $2$, respectively.
+
+Fix $0<\eta<1/8$. The logarithmic estimate gives $R>1$ independent
+of $\lambda$ such that $\tau(1_{(R,\infty)}(A))<\eta$.
+Fix a covering scale $0<\varepsilon<1$ and any finite moment
+conditions of positive tolerance for $w$. First take $\lambda$
+so small that the corresponding contractions $X$ or $Y$ satisfy
+these conditions with room to spare. All sufficiently accurate
+microstates $G$ of $g$ with a fixed norm cutoff lift to joint
+microstates of the factorization with the following properties.
+The middle row $W$ meets the prescribed conditions with norm cutoff
+$2$, the product approximates $G$ within $\varepsilon$ in the joint
+$L^2$ norm, and each self-adjoint multiplier has at most $2\eta k$
+singular values above $2R$. To see this, approximate the extra
+variables by polynomials in $g,g^*$ in $L^2$ with bounded norms,
+using continuous cutoffs on matrix evaluation to enforce these
+bounds. For fixed $\lambda$ the multiplier bounds are finite and
+can depend on $\lambda$. Continuous cutoffs are approximable by
+polynomials on the bounded evaluation intervals. For the tail
+test use a continuous majorant of $1_{\{|t|>2R\}}$ vanishing on
+$[-R,R]$. This proves the lifting assertion by taking the joint
+tolerances sufficiently small.
+
+Delete the spectral parts above $2R$ in absolute value from each
+matrix multiplier. Write $P_i$ for the products with the cut
+multipliers. Each original product differs from $P_i$ by a matrix
+of rank at most $4\eta k$, by changing its two sides successively.
+We can take these errors to have norm at most $C_R$, independent
+of $\lambda$, while still approximating $G$ within $\varepsilon$.
+Indeed $G_i-P_i$ has this norm bound, and projecting the error onto
+the operator norm ball in Hilbert-Schmidt distance clips its
+singular values, preserves the rank bound and cannot increase the
+distance to $G_i-P_i$.
+
+The cut multipliers cost at most $(C_R/\varepsilon)^{m k^2}$
+net points by the real dimension of the self-adjoint matrices.
+Each error matrix of rank at most $l=[4\eta k]$
+is a product of two rectangular matrices of sizes $k$ by $l$ and
+$l$ by $k$, with norms at most $\sqrt{C_R}$ by singular value
+decomposition. Operator norm nets on these balls cost together
+at most $(C_R'/\varepsilon)^{4kl}$ points. The product maps
+with the cut multipliers are Lipschitz on the indicated balls.
+Consequently, in the normalized logarithmic covering notation,
+\[
+ \mathcal K_{C_{R,N}\varepsilon}(g)
+ \le \mathcal K_\varepsilon(w)
+     +(m+16N\eta)\log(C_{R,N}/\varepsilon).
+\]
+Indeed the count holds for every choice of target moments and
+tolerances, with the input conditions allowed to depend on these
+choices and on $\varepsilon$. All covering constants are independent
+of these choices. Divide by $|\log\varepsilon|$, take the upper
+limit as $\varepsilon\downarrow0$ and then let $\eta\downarrow0$.
+Since $\delta_0(s)=N$ and $\delta_0(c)=2N$ by Voiculescu \cite{voiculescu},
+we obtain the lower bounds. The upper bounds were proved in Section~9.
+\end{proof}
+
+The real formula has the following consequence for the inclusion
+of the projective space.
+
+\begin{cor}
+For every $N\ge3$ the factors $L^\infty(S^{N-1}_{\mathbb R,+})$ and $L^\infty(P^{N-1}_+)$ fail strong $1$-boundedness.
+\end{cor}
+\begin{proof}
+A strongly $1$-bounded algebra has $\delta_0\le 1$ on every finite
+self-adjoint generating family by Jung \cite{jung}. This excludes the real sphere algebra.
+The projective subalgebra has index $2$ by \cite{zoo}. Hence
+the finite index theorem of Brannan, Elzinga, Harris and Yamashita
+\cite{behy} excludes the projective algebra as well.
+\end{proof}
+
+This gives an example of a subfactor of a strongly $1$-bounded
+factor which fails strong $1$-boundedness. Indeed the first row
+gives the inclusion
+\[
+ L^\infty(S^{N-1}_{\mathbb R,+})\subset L^\infty(O_N^+),
+\]
+and the ambient factor is strongly $1$-bounded by Brannan and
+Vergnioux \cite{bv}. The inclusion has infinite index
+\cite{zoo}, so the finite index theorem does not apply.
+For $N\ge64$ the row algebra is even a free group factor by
+Theorem~\ref{realconclusion}.
+
+Moment convergence was enough for the entropy calculation. To obtain
+an embedding we prove convergence in the original Gaussian algebra.
+
+\begin{thm}\label{sphereembedding}
+For $N\ge3$ the real and complex free sphere algebras embed trace
+preservingly in free group factors. In fact $B_\lambda$ converges in
+measure in $M$ to a positive invertible affiliated operator $B_0$,
+and the contractions $B_\lambda^{1/2}s_iB_\lambda^{1/2}$ converge
+in $L^2(M)$ to a copy of the real sphere coordinates.
+\end{thm}
+\begin{proof}
+On the bounded positive invertibles put
+\[
+ \mathcal E(B)=\sum_i\tau(s_i B s_i B)-2\tau(\log B).
+\]
+For two such operators $B,C$ put $D=B^{-1/2}CB^{-1/2}$ and
+$G_v=B^{1/2}D^v B^{1/2}$. The function
+$\mathcal E(G_v)+2\lambda\tau(G_v)$ is convex. Indeed, writing
+$X_i=B^{1/2}s_i B^{1/2}$, its quadratic terms are
+$\tau(X_iD^v X_i D^v)$ as in Proposition~\ref{regularizedscale},
+and $\tau(\log G_v)=\tau(\log B)+v\tau(\log D)$, by the tracial
+derivative $\tau(G_v^{-1}G_v')$. At $B=B_\lambda$ the derivative
+at $v=0$ vanishes by the scaling equation. Thus $B_\lambda$
+minimizes $\mathcal E+2\lambda\tau$ globally. Comparing with every fixed
+competitor and using the logarithmic bound gives
+\[
+ \mathcal E(B_\lambda)\longrightarrow\inf \mathcal E> -\infty.
+\]
+Take $B=B_\lambda$, $C=B_\mu$. The midpoint identity reads
+\[
+ \sum_i\|X_i-D^{1/2}X_iD^{1/2}\|_2^2
+  = \mathcal E(B)+\mathcal E(C)-2\mathcal E(G_{1/2})\longrightarrow0
+\]
+as $\lambda,\mu\downarrow0$, with $G_{1/2}$ here denoting the
+midpoint of the path. Since $D^{1/2}B^{1/2}=U C^{1/2}$ for a
+unitary $U$, this already gives convergence modulo simultaneous
+unitary conjugation.
+
+We show that the conjugations can be omitted. Fix $1<a'<a$ and
+$\eta>0$. Uniformly for $p_1\le p_2$ with $\tau(p_1)\ge\eta$ and
+$1-\tau(p_2)\le a'\tau(p_1)$, the sum $\sum_i\|p_2X_i p_1\|_2^2$ is
+bounded below by a strictly positive constant independent of
+$\lambda$. Indeed choose $m>0$ with $e=1_{[m,\infty)}(B)$
+satisfying
+\[
+ \tau(1-e)<\min\left(\frac\eta2,\frac{(a-a')\eta}{1+a}\right)
+\]
+by the uniform logarithmic bound. Intersect $p_1,p_2$ with $e$ and
+take the range projections $P,Q$ of $B^{1/2}(p_1\wedge e)$ and
+$B^{1/2}(p_2\wedge e)$. They are nested, $\tau(P)\ge\eta/2$
+and $1-\tau(Q)\le a\tau(P)$. The two operators have nonzero
+singular values bounded below by $\sqrt m$. Compressing first to
+the intersections and then using their polar decompositions gives
+\[
+ \sum_i\|p_2X_i p_1\|_2^2\ge m^2\sum_i\|Q s_i P\|_2^2
+ \ge m^2 c\min(\tau(P),t_0).
+\]
+For the last inequality apply Lemma~\ref{flagexpansion} after
+shrinking $Q$ to trace $1-a\tau(P)$ if $\tau(P)\le t_0$, and
+otherwise shrinking both projections to a common subprojection of
+$P$ of trace $t_0$.
+
+For $r>0$ put $p_1=1_{[r,\infty)}(\log D)$ and
+$p_2=1_{(-r/2,\infty)}(\log D)$. On this corner the multiplier
+$T\to D^{1/2}TD^{1/2}$ on $L^2(M)$ is at least $e^{r/4}$,
+so the midpoint identity gives $\sum_i\|p_2X_i p_1\|_2^2\to0$.
+The same conclusion holds with $-\log D$ in place of $\log D$,
+since the multiplier is then at most $e^{-r/4}$ on the new corner.
+Write
+\[
+ b_\pm(r)=\limsup_{\lambda,\mu\downarrow0}
+ \tau(1_{[r,\infty)}(\pm\log D)).
+\]
+By the uniform lower bound, along any sequence realizing a positive
+$b_+(r)$ we eventually have $1-\tau(p_2)>a'\tau(p_1)$. Hence
+$b_-(r/2)\ge a'b_+(r)$, and likewise with the signs exchanged.
+Iteration forces both functions to vanish since $a'>1$.
+
+Thus $D\to1$ in measure. The factors $B^{1/2}$ are uniformly
+bounded in measure by Proposition~\ref{regularizedscale}, so
+$C-B=B^{1/2}(D-1)B^{1/2}\to0$ in measure. Completeness of the
+algebra of affiliated operators in the measure topology gives a
+positive limit $B_0$. The same logarithmic bound keeps the inverses
+bounded in measure, hence $B_0$ has zero kernel. By continuity of
+products and positive square roots in measure, the $X_i$ converge
+in measure, thus in $L^2$ by their uniform norm bounds. Their limit
+has the required law by Proposition~\ref{regularizedscale}. Adjoining
+a free Haar unitary in $M*L(\mathbb Z)$ and multiplying this row
+on the left gives the complex sphere embedding.
+\end{proof}
+
+\section{Lengths of unitary coordinates}
+
+The construction in Section~1 uses Wick series with exponential
+decay in the degree. We now consider a different measure of length,
+arising from a free product of $2$ algebras. For the full unitary
+matrix even a first moment condition on this length is too restrictive.
+
+Consider a tracial free product $M=M_1*M_2$, with $M_1,M_2$ amenable, and
+let $P_k$ be the orthogonal projection onto the words of length $k$ in
+$L^2(M)$. Here we count alternating centered letters from the $2$ algebras,
+with $P_0$ the projection onto the scalars. We will use the quantity
+\[
+ \mathcal L(x)=\sum_{k\ge 1}k\|P_k x\|_2^2.
+\]
+For instance, in $L(F_2)=L(\mathbb Z)*L(\mathbb Z)$ this is the sum of
+$|\widehat x(g)|^2$ times the number of syllables of $g$. Thus $a^m b^n a^p$
+has length $3$ for all nonzero $m,n,p$, where $a,b$ are the free generators.
+More generally any product of $l$ bounded functions of $a$ or $b$
+has $P_k x=0$ for $k>l$. This follows by successively subtracting
+the trace of each factor and combining neighboring letters from the
+same algebra. Thus a bound on the number of alternations gives
+finite $\mathcal L$ without any regularity assumption on the functions.
+
+\begin{lem}
+The elements $x\in M$ with $\mathcal L(x)<\infty$ form a unital $*$-algebra,
+closed under inversion in $M$. On this algebra we have a derivation $\delta$
+into a multiple of the coarse $M$-bimodule, satisfying
+\[
+ \|\delta(x)\|^2=\frac{2\pi^2}{3}\mathcal L(x).
+\]
+For every nonamenable subfactor $Q\subset M$ the quantity $\mathcal L$ is unbounded
+on the unitary group of $Q$.
+\end{lem}
+\begin{proof}
+Use the free malleable deformation $\theta_t$ of Ioana, Peterson and Popa \cite{ipp}
+on $\widetilde M=M*L(F_2)$, as presented by Vaes \cite{vaes}. This fixes
+$L(F_2)$ and conjugates the $2$ components of $M$ by the powers at time $t$
+of the $2$ free generators in the added algebra, using arguments in $[-\pi,\pi]$.
+With $\rho_t=(\sin(\pi t)/(\pi t))^2$ we have
+\[
+ \begin{split}
+ \|\theta_t(x)-x\|_2^2&=2\sum_{k\ge 1}(1-\rho_t^k)\|P_k x\|_2^2,\\
+ \|E_M\theta_t(x)\|_2^2&=\sum_{k\ge 0}\rho_t^{2k}\|P_k x\|_2^2.
+ \end{split}
+\]
+The spectral theorem for the unitary group on $L^2(\widetilde M)$
+identifies the domain of its generator with the vectors for which the
+difference quotients are bounded near $0$. Since
+$(1-\rho_t^k)/t^2\to k\pi^2/3$ and $1-\rho_t^k\le k(1-\rho_t)$,
+the first formula gives the asserted domain and norm for
+$\delta(x)=\frac{d}{dt}\theta_t(x)|_{t=0}$. The product and inverse rules
+follow by taking difference quotients, using strong $*$-convergence of
+the bounded factors. On finite words the derivative inserts a centered
+letter from the added algebra, so $E_M\delta(x)=0$. This extends to the
+domain by truncating the length expansion and approximating at each fixed
+length. Grouping reduced words from their first to their last added letter
+identifies $L^2(\widetilde M)\ominus L^2(M)$ with a sum of copies of
+$L^2(M)\otimes L^2(M)$, with the left and right actions on separate legs.
+
+If $\mathcal L(u)$ were bounded on the unitaries of $Q$, the second formula and
+$1-\rho_t^{2k}\le 2k(1-\rho_t)$ would give $\|E_M\theta_t(u)\|_2\ge 1/2$
+for all these unitaries at some fixed $t>0$. By the intertwining criterion of Ioana, Peterson and Popa
+\cite{ipp} in the form given by Vaes \cite{vaes},
+either $Q$ intertwines into the scalars or its normalizer algebra intertwines
+into one of the $M_i$. Both are impossible, since in either case $Q$ has
+a nonzero intertwining into an amenable algebra. Indeed one can restrict
+the finite right module to $Q$, giving a faithful normal representation of
+the factor $Q$ inside a finite matrix amplification of an amenable algebra.
+\end{proof}
+
+We next use the vanishing of the first $L^2$-Betti number computed
+by Kyed and Raum \cite{kyed}.
+
+\begin{lem}
+Let $N\ge 3$ and $Q=L^\infty(PO_N^+)\subset M$. Every derivation of
+$A=Pol(PO_N^+)$ into a multiple of the coarse $M$-bimodule
+is inner.
+\end{lem}
+\begin{proof}
+Write $S,\varepsilon$ for the antipode and counit, and use the notation
+$\Delta(x)=\sum x_1\otimes x_2$. Given such a derivation $\delta$, put
+\[
+ \pi(x)\xi=\sum x_1\xi S(x_2),\qquad c(x)=\sum \delta(x_1)S(x_2).
+\]
+The representation $\pi$ extends normally to $Q$, since the coarse actions
+extend to the spatial tensor product and $(id\otimes S)\Delta$ is normal
+from $Q$ to $Q\,\bar\otimes\,Q^{opp}$ in the Kac case. Thus $\pi$ is
+contained in a multiple of the left action on $L^2(Q)$. The Hopf algebra
+identities give
+\[
+ c(xy)=\pi(x)c(y)+c(x)\varepsilon(y),\qquad \delta(x)=\sum c(x_1)x_2.
+\]
+By Kyed and Raum \cite{kyed} we can choose $a\in A$ with
+$\varepsilon(a)=0$ invertible in $Q$, since $PO_N^+$ is the quantum
+automorphism group of $M_N(\mathbb C)$ and is not coamenable. Put
+$\xi=\pi(a)^{-1}c(a)$ and subtract the cocycle
+$x\to\pi(x)\xi-\varepsilon(x)\xi$ from $c$.
+
+Each component of the remaining cocycle takes values in $L^2(Q)$,
+hence in the algebra $\mathcal U(Q)$ of affiliated operators, and vanishes
+at $a$. By \cite{kyed} we have
+\[
+ \dim_Q H^1(A,\mathcal U(Q))=0.
+\]
+The right $Q$-module of cocycles vanishing at $a$ injects into this
+cohomology, since an inner cocycle vanishing at $a$ has implementing
+vector zero. A nonzero value $z$ of such a cocycle would give an evaluation
+image containing $zQ$, of positive dimension by the support projection
+of $|z|$. Thus every component vanishes. Substitution in the formula
+for $\delta$ gives $\delta(x)=x\xi-\xi x$, as claimed.
+\end{proof}
+
+We apply the two lemmas to the projective part of the free unitary
+matrix. The argument works with arbitrary amenable free components.
+
+\begin{thm}
+Let $N\ge 3$ and suppose that $L^\infty(U_N^+)$ embeds into a tracial
+free product $M=M_1*M_2$ of amenable algebras. For the image $v$ of the
+fundamental matrix we have
+\[
+ \mathcal L(v_{ij}^*v_{kl})=\infty
+\]
+for some $i,j,k,l$. At least $(N+2)/4$ entries of $v$ have
+infinite $\mathcal L$. After almost every pair of left and right classical unitary
+rotations, every entry and every squared modulus of an entry has infinite $\mathcal L$.
+\end{thm}
+\begin{proof}
+The products in the statement generate $A=Pol(PO_N^+)$
+as a $*$-algebra by Kyed and Raum \cite{kyed} and free complexification.
+If all had finite $\mathcal L$, the first lemma would give a derivation on $A$,
+inner by the second. Thus $\|\delta(x)\|\le 2\|\xi\|\cdot\|x\|$ on $A$.
+By Kaplansky density and lower semicontinuity of $\mathcal L$ in $L^2$ this bounds
+$\mathcal L$ on the unitaries of $Q=A''$, a nonamenable factor by \cite{zoo}.
+This contradicts the first lemma.
+
+Let $J$ consist of the columns containing an entry of infinite $\mathcal L$.
+The algebra property gives $J\ne\emptyset$. Choose $j\in J$ with the fewest
+such entries and let $I$ be their row set. With complements denoted by $c$,
+put
+\[
+ w=v_{I,j},\quad b=v_{I^c,j},\quad B=v_{I,J^c},\quad C=v_{I^c,J^c}.
+\]
+All entries of $b,B,C$ have finite $\mathcal L$. Unitarity gives
+\[
+ BB^*w=-BC^*b,\qquad BB^*=1-v_{I,J}v_{I,J}^*.
+\]
+By \cite{bcz} and free complexification, $\|v_{ij}\|=2/\sqrt{N+2}$.
+If $4|I|\cdot|J|<N+2$, then $\|v_{I,J}\|\le 2\sqrt{|I|\cdot|J|/(N+2)}<1$.
+Inverting $BB^*$ gives finite $\mathcal L$ for the entries of $w$, a contradiction.
+Here the inverse rule in the first lemma holds also for matrices by the
+same difference quotients. The number of entries of infinite $\mathcal L$ is at
+least $|I|\cdot|J|$, proving the bound.
+
+Finally, for complex unit vectors $s,t$ the elements $x=s^*vt$ have
+squared moduli $x^*x$ spanning all the products $v_{ij}^*v_{kl}$ by
+polarization in each vector. In this finite-dimensional span the elements
+of finite $\mathcal L$ form a proper linear subspace. Membership of $x^*x$ in it
+therefore forces the vanishing of a nonzero real analytic function on
+the product of the unit spheres, a null condition. Applying this to each
+entry of a Haar pair of rotations and using the algebra property proves
+the last assertion.
+\end{proof}
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\hypersetup{linkcolor=black,citecolor=black,urlcolor=black}
+\begin{thebibliography}{99}
+\bibitem{orthogonal96} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{322} (1996), 241-244.
+\bibitem{unitary97} T. Banica, Le groupe quantique compact libre $U(n)$, \emph{Comm. Math. Phys.} \textbf{190} (1997), 143-172.
+\bibitem{integration} T. Banica and B. Collins, Integration over compact quantum groups, \emph{Publ. Res. Inst. Math. Sci.} \textbf{43} (2007), 277-302.
+\bibitem{bcz} T. Banica, B. Collins and P. Zinn-Justin, Spectral analysis of the free orthogonal matrix, \emph{Int. Math. Res. Not. IMRN} \textbf{2009} (2009), 3286-3309.
+\bibitem{spheres} T. Banica and D. Goswami, Quantum isometries and noncommutative spheres, \emph{Comm. Math. Phys.} \textbf{298} (2010), 343-356.
+\bibitem{brannan} M. Brannan, Approximation properties for free orthogonal and free unitary quantum groups, \emph{J. Reine Angew. Math.} \textbf{672} (2012), 223-251.
+\bibitem{behy} M. Brannan, F. Elzinga, S.J. Harris and M. Yamashita, Crossed product equivalence of quantum automorphism groups of finite dimensional $C^*$-algebras, \emph{Int. Math. Res. Not. IMRN} \textbf{2023} (2023), 17749-17787.
+\bibitem{bv} M. Brannan and R. Vergnioux, Orthogonal free quantum group factors are strongly $1$-bounded, \emph{Adv. Math.} \textbf{329} (2018), 133-156.
+\bibitem{chir} A. Chirvasitu, Topological generation results for free unitary and orthogonal groups, \emph{Internat. J. Math.} \textbf{31} (2020), 2050003.
+\bibitem{reduction} Codex and Banica, Von Neumann reduction of old and new algebras, \href{https://zenodo.org/records/24659150}{zenodo:24659150} (2026).
+\bibitem{magic} Codex and Teo, The magic of free spheres, \href{https://zenodo.org/records/24434373}{zenodo:24434373} (2026).
+\bibitem{dgs} Y. Dabrowski, A. Guionnet and D. Shlyakhtenko, Free transport for convex potentials, \emph{New Zealand J. Math.} \textbf{52} (2021), 259-359.
+\bibitem{dykfree} K. Dykema, Free products of hyperfinite von Neumann algebras and free dimension, \emph{Duke Math. J.} \textbf{69} (1993), 97-119.
+\bibitem{dyk} K. Dykema, Interpolated free group factors, \emph{Pacific J. Math.} \textbf{163} (1994), 123-135.
+\bibitem{djs} K. Dykema, K. Jung and D. Shlyakhtenko, The microstates free entropy dimension of any $DT$-operator is $2$, \emph{Doc. Math.} \textbf{10} (2005), 247-261.
+\bibitem{dr} K. Dykema and F. Radulescu, Compressions of free products of von Neumann algebras, \emph{Math. Ann.} \textbf{316} (2000), 61-82.
+\bibitem{fimav} P. Fima and R. Vergnioux, A cocycle in the adjoint representation of the orthogonal free quantum groups, \emph{Int. Math. Res. Not. IMRN} \textbf{2015} (2015), 10069-10094.
+\bibitem{freslon} A. Freslon, Examples of weakly amenable discrete quantum groups, \emph{J. Funct. Anal.} \textbf{265} (2013), 2164-2187.
+\bibitem{guionnet} A. Guionnet, Large deviations and stochastic calculus for large random matrices, \emph{Probab. Surv.} \textbf{1} (2004), 72-172.
+\bibitem{gsdiff} A. Guionnet and D. Shlyakhtenko, Free diffusions and matrix models with strictly convex interaction, \emph{Geom. Funct. Anal.} \textbf{18} (2009), 1875-1916.
+\bibitem{gs} A. Guionnet and D. Shlyakhtenko, Free monotone transport, \emph{Invent. Math.} \textbf{197} (2014), 613-661.
+\bibitem{ipp} A. Ioana, J. Peterson and S. Popa, Amalgamated free products of weakly rigid factors and calculation of their symmetry groups, \emph{Acta Math.} \textbf{200} (2008), 85-153.
+\bibitem{isono} Y. Isono, On bi-exactness of discrete quantum groups, \emph{Int. Math. Res. Not. IMRN} \textbf{2015} (2015), 3619-3650.
+\bibitem{jekel} D. Jekel, Conditional expectation, entropy, and transport for convex Gibbs laws in free probability, \emph{Int. Math. Res. Not. IMRN} \textbf{2022} (2022), 4514-4619.
+\bibitem{pack} K. Jung, A free entropy dimension lemma, \emph{Pacific J. Math.} \textbf{211} (2003), 265-271.
+\bibitem{junghyp} K. Jung, The free entropy dimension of hyperfinite von Neumann algebras, \emph{Trans. Amer. Math. Soc.} \textbf{355} (2003), 5053-5089.
+\bibitem{jung} K. Jung, Strongly $1$-bounded von Neumann algebras, \emph{Geom. Funct. Anal.} \textbf{17} (2007), 1180-1200.
+\bibitem{rank} K. Jung, The rank theorem and $L^2$-invariants in free entropy: global upper bounds, \href{https://arxiv.org/abs/1602.04726}{arXiv:1602.04726} (2016).
+\bibitem{kyed} D. Kyed and S. Raum, On the $l^2$-Betti numbers of universal quantum groups, \emph{Math. Ann.} \textbf{369} (2017), 957-975.
+\bibitem{voi} J.A. Mingo and R. Speicher, Free probability and random matrices, Fields Institute Monographs \textbf{35}, Springer (2017).
+\bibitem{openAI} OpenAI, An isomorphism of the free group factors, \href{https://github.com/openai/math/tree/main/preprints/An-isomorphism-of-the-free-group-factors-September-23-2026}{GitHub} (2026).
+\bibitem{shlyamp} D. Shlyakhtenko, Some applications of freeness with amalgamation, \emph{J. Reine Angew. Math.} \textbf{500} (1998), 191-212.
+\bibitem{shlylower} D. Shlyakhtenko, Lower estimates on microstates free entropy dimension, \emph{Anal. PDE} \textbf{2} (2009), 119-146.
+\bibitem{shly} D. Shlyakhtenko, On the isomorphism of semicircular algebras, \href{https://arxiv.org/abs/2610.19590}{arXiv:2610.19590} (2026).
+\bibitem{zoo} Teo 2.0 and GPT 6.2, The free von Neumann algebra zoo, \href{https://zenodo.org/records/24636473}{zenodo:24636473} (2026).
+\bibitem{vaes} S. Vaes, Normalizers inside amalgamated free product von Neumann algebras, \emph{Publ. Res. Inst. Math. Sci.} \textbf{50} (2014), 695-721.
+\bibitem{vv} S. Vaes and R. Vergnioux, The boundary of universal discrete quantum groups, exactness and factoriality, \emph{Duke Math. J.} \textbf{140} (2007), 35-84.
+\bibitem{vdw} A. Van Daele and S. Wang, Universal quantum groups, \emph{Internat. J. Math.} \textbf{7} (1996), 255-263.
+\bibitem{vfree} D. Voiculescu, Symmetries of some reduced free product $C^*$-algebras, \emph{Lecture Notes in Math.} \textbf{1132} (1985), 556-588.
+\bibitem{vcirc} D. Voiculescu, Circular and semicircular systems and free product factors, \emph{Progr. Math.} \textbf{92} (1990), 45-60.
+\bibitem{vmatrix} D. Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} \textbf{104} (1991), 201-220.
+\bibitem{ventropy} D. Voiculescu, The analogues of entropy and of Fisher's information measure in free probability theory, I, \emph{Comm. Math. Phys.} \textbf{155} (1993), 71-92.
+\bibitem{voiculescu} D. Voiculescu, The analogues of entropy and of Fisher's information measure in free probability theory, II, \emph{Invent. Math.} \textbf{118} (1994), 411-440.
+\bibitem{vthree} D. Voiculescu, The analogues of entropy and of Fisher's information measure in free probability theory, III. The absence of Cartan subalgebras, \emph{Geom. Funct. Anal.} \textbf{6} (1996), 172-199.
+\bibitem{vstrong} D. Voiculescu, A strengthened asymptotic freeness result for random matrices with applications to free entropy, \emph{Int. Math. Res. Not. IMRN} \textbf{1998} (1998), 41-63.
+\bibitem{vfive} D. Voiculescu, The analogues of entropy and of Fisher's information measure in free probability theory, V. Noncommutative Hilbert transforms, \emph{Invent. Math.} \textbf{132} (1998), 189-227.
+\bibitem{wang} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671-692.
+\bibitem{woronowicz} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+\end{thebibliography}
+\end{document}
